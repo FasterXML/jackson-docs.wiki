@@ -1,0 +1,50 @@
+== Jackson JSON Processor Home ==
+
+Inspired by the quality and variety of XML tooling available for the Java platform (StAX, JAXB, etc.), the [[http://jackson.codehaus.org|Jackson]] is a multi-purpose Java library for processing [[http://json.org|JSON]] data format.  Jackson aims to be the best possible combination of fast, correct, lightweight, and ergonomic for developers.
+
+=== Introduction ===
+
+First things first:
+
+ * [[JacksonInFiveMinutes | Jackson Tutorial]] gives you reasonable overview of basic usage
+ * [[JacksonLicensing | Licensing]] page outlines what Open Source licenses are used with Jackson (ASL, LGPL)
+ * [[JacksonFAQ | Jackson FAQ]] covers various other aspects, including common usage cases.
+ * [[http://jackson-users.ning.com | Jackson Users Group]] is the place to learn even more about Jackson community, things other users do and share, as well as future development plans.
+
+=== Testimonials ===
+
+After introduction, you may want to know who is already using Jackson for production work:
+
+ * [[JacksonWhoIsUsing | Sampling of current users]] gives an idea of Jackson adoption
+
+=== Get it! ===
+
+And then it may be time to check Jackson out:
+
+[[JacksonDownload | Download page]] has all the artifacts (jars, sources) you need; specifically, [[JacksonRelease18 | 1.8]] which is the latest official version.
+
+=== Project ===
+
+[[http://jackson.codehaus.org|Jackson project page]] at Codehaus has more day-to-day information about development process, and active Open Source developers working on Jackson
+
+In addition to the core project, there are numerous extensions that provide additional functionality and support for third-party libraries and data types:
+
+ * [[JacksonFeatureModules | Jackson Modules]] are pluggable components that extend out-of-box functionality to support additional data types or JVM languages. Check out [[JacksonModuleProjects | Module projects]] page for complete listing of known module projects.
+ * There are also projects that offer support for alternative data formats beyond JSON (like XML, BSON); see [[JacksonOutsideofJSON | Jackson outside of JSON]] page to learn more.
+
+=== More to Learn ===
+
+And if (when!) this all looks good, there is plenty more to learn:
+
+ * [[JacksonDocumentation | Jackson Documentation]] has plenty more to guide you through more advance usage
+ * [[JacksonTODO | TODO]] covers areas that could use contributions from new contributors...
+ * Future plans: work towards [[JacksonRelease19 | version 1.9]]
+
+=== Other ===
+
+Beyond these first steps, you may want to investigate these resources:
+
+ * [[http://www.cowtowncoder.com/blog/blog.html | CowTalk Blog]] has blog entries related to Jackson usage, development.
+
+----
+CategoryJackson

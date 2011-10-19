@@ -1,0 +1,13 @@
+== Jackson Module: Guava ==
+
+Guava module for Jackson aims to provide full support for [[http://code.google.com/p/guava-libraries/ | Google Guava]] (formerly known as "Google Collections") package, and specifically its Collection types.
+
+Project home page is at [[http://github.com | GitHub]], [[https://github.com/FasterXML/jackson-module-guava | jackson-module-guava]].
+
+As of 26-Nov-2010 project is just being started, but the hope is to provide basic set of functionality for [[JacksonRelease17 | Jackson 1.7]].
+
+-----
+
+Back to [[JacksonModuleProjects]].
+----
+CategoryJackson

@@ -1,0 +1,14 @@
+== Jackson Module: Hibernate ==
+
+Guava module for Jackson aims to provide full support for datatypes of [[http://hibernate.org | Hibernate]]; and specifically support for convenient and safe handling of lazy-loaded types.
+
+Project home page is at [[http://github.com | GitHub]], [[https://github.com/FasterXML/jackson-module-hibernate | jackson-module-hibernate]].
+
+As of 27-Nov-2010 project is just being started, but the hope is to provide basic set of functionality for [[JacksonRelease17 | Jackson 1.7]].
+See [[http://jira.codehaus.org/browse/JACKSON-276]] for more on current progress.
+
+-----
+
+Back to [[JacksonModuleProjects]].
+----
+CategoryJackson

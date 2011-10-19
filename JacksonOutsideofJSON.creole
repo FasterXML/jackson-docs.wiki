@@ -1,0 +1,29 @@
+== Jackson for data formats other than JSON ==
+
+Out of the box, Jackson supports writing POJOs as JSON (serialization) as well as reading POJOs from JSON (deserialization).
+Starting with [[JacksonRelease16 | Jackson 1.6]] there is also equivalent support for [[JacksonBinaryFormat | "Smile"]] binary format, which has data model fully compatible with JSON (i.e. it is "binary JSON serialization").
+
+But beyond work on JSON (and strictly data model equivalent format(s)), there are also projects underway to reuse Jackson data binding on formats that are not JSON compatible. This is based on observation that although low-level APIs were created to work on JSON, they are simple enough to work on other simple data formats, with minor (or no) changes at API level; just by implementing JsonParser and JsonGenerator abstractions (and if necessary, related pieces like JsonFactory) it is often possible to add support for binding POJOs to/from alternative data formats.
+
+Projects that aim to support alternative data formats include:
+
+Projects lead by [[http://fasterxml.com | FasterXML]]:
+
+ * [[JacksonExtensionXmlDataBinding | Jackson XML data binding]] project adds support for serializing POJOs as XML (and deserializing from XML) as an alternative to JSON.
+ * [[JacksonExtensionCSV | Jackson support for CSV]] projects adds support for reading and writing CSV data as an alternative to JSON.
+
+Other related projects:
+
+ * BSON:
+  * [[https://github.com/michel-kraemer/bson4jackson | Bson4Jackson]] adds support for [[http://en.wikipedia.org/wiki/BSON | BSON]] (JSON-like binary format, see [[http://bsonspec.org/ | BSON spec]]), used by [[http://www.mongodb.org/ | MongoDB]]
+  * [[http://www.michel-kraemer.de/en/binary-json-with-bson4jackson | Tutorial]] by author
+  * [[http://www.riascript.com/2011/02/using-bson4jackson.html | Another tutorial]]
+ * XML:
+  * [[https://github.com/lukas-krecan/json2xml | json2xml]] converts JSON input into SAX XML events, which allows for using things like XSLT and DOM for JSON input
+
+=== See Also ===
+
+[[JacksonModuleProjects | Jackson Module projects]] also expand Jackson functionality.
+
+----
+CategoryJackson

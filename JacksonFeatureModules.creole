@@ -1,0 +1,72 @@
+== Feature: Jackson Modules  ==
+
+(see Jira entry [[http://jira.codehaus.org/browse/JACKSON-297 | JACKSON-297]] for details)
+
+One of major new functionality in [[JacksonRelease17 | Jackson 1.7]] is the ability to register bundles of extended functionality as modules.
+
+=== What is a Module? ===
+
+Module is basically an implementation of {{{org.codehaus.jackson.map.Module}}}, defined as:
+
+{{{#!java
+public abstract class Module
+{
+    public abstract String getModuleName();
+    public abstract Version version();
+    public abstract void setupModule(SetupContext context);
+}
+}}}
+
+Modules can be registered calling:
+
+{{{
+    objectMapper.registerModule(new MyModule());
+}}}
+
+which will result in {{{Module.setupModule()}}} getting called with context object that allows module to:
+
+ * Add custom serializers and deserializers
+ * Add mix-in annotations
+ * Override or add {{{AnnotationIntrospector}}}
+ * Access {{{SerializationConfig}}} and {{{DeserializationConfig}}} settings.
+
+=== Use cases ===
+
+Expected main use case for modules is to offer convenient way to add plug-in functionality to support data types of third-party libraries, without requiring support be directly added to core Jackson library. Some of initial candidates include:
+
+ * Joda datetime library (above and beyond existing limited in-built functionality)
+ * Google guava (ex-collections)
+ * Apache common libraries (esp. collections)
+ * ORM-specific datatypes (Hibernate)
+
+Beyond specific third-party libraries, support could also be added for basic datatypes of non-Java JVM languages, such as:
+
+ * Scala
+ * Groovy
+ * Clojure
+
+This would specifically help with collection types that do not implement basic {{{java.util}}} interfaces (Collection, List, Set, Map).
+
+=== Simple modules ===
+
+For simple use cases there is a standard {{{Module}}} implementation, org.codehaus.jackson.map.module.SimpleModule, which can be used as follows:
+
+{{{
+    ObjectMapper mapper = new ObjectMapper();
+    // basic module metadata just includes name and version (both for troubleshooting; but name needs to be unique)
+    SimpleModule module = new SimpleModule("EnhancedDatesModule", new Version(0, 1, 0, "alpha"));
+    // functionality includes ability to register serializers, deserializers, add mix-in annotations etc:
+    module.addSerializer(MyBean.class, new MyCustomSerializer());
+    module.addDeserializer(MyBean.class, new MyCustomSerializer());
+    // and the magic happens here when we register module with mapper:
+    mapper.registerModule(module);
+}}}
+
+More advanced use cases often require implementing Module interface directly; SimpleModule implementation can be useful as the base.
+
+=== Jackson Module projects ===
+
+More details on currently active Jackson Module projects (including links to downloadable Module artifacts) can be found on [[JacksonModuleProjects | Jackson Module Projects]] page.
+
+----
+CategoryJackson

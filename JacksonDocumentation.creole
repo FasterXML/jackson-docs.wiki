@@ -1,0 +1,139 @@
+== Jackson Documentation ==
+
+=== General ===
+
+ * [[JacksonInFiveMinutes | Jackson Tutorial]]: the best place to start; covers basic processing approaches and covers common usage patterns.
+ * [[JacksonFAQ | Jackson FAQ]] covers many common questions regarding typical usage.
+ * [[JacksonJavaDocs | Jackson JavaDocs]] has extensive and detailed coverage of all the features: what is available, where, how. But you do need to know where to look.
+ * [[http://jackson-users.ning.com | Jackson User Group]] is a site/group/social network dedicated to all things Jackson, for sharing knowledge about how to use Jackson efficiently.
+ * Using Jackson with [[SmileFormat | Smile]] (binary JSON) format: [[JacksonForSmile]]
+
+=== Features, general ===
+
+To learn more about how to configure Jackson, check out:
+
+ * [[JacksonAnnotations | Jackson annotation guide]] (related: [[JacksonJAXBAnnotations | support for JAXB annotations]])
+ * [[JacksonOnOffFeatures | Simple on/off Features]]
+ * [[JacksonFeaturesNonStandard | Configuration settings for handling "non-standard JSON"]]
+ * Adding custom handlers:
+  * [[JacksonHowToCustomSerializers | Adding custom serializers]]
+  * [[JacksonHowToCustomDeserializers | Adding custom deserializers]]
+
+=== Usage Patterns ===
+
+This mini-series from [[http://www.cowtowncoder.com/blog/blog.html | Cowtalk]] is useful for seeing bigger picture.
+
+How to work with:
+
+ * Part 1: [[http://www.cowtowncoder.com/blog/archives/2010/08/entry_409.html | Immutable Objects]]
+ * Part 2: [[http://www.cowtowncoder.com/blog/archives/2010/09/entry_414.html | Open Content]] (extensible, loose or partial content definitions)
+ * Part 3: [[http://www.cowtowncoder.com/blog/archives/2011/02/entry_443.html | Filtering properties]]
+ * Part 4: to be written; "Polymorphic Types"
+
+By functionality:
+
+ * Polymorphic type handling: [[http://programmerbruce.blogspot.com/2011/05/deserialize-json-with-jackson-into.html]]
+ * Abstract type materialization: [[http://www.cowtowncoder.com/blog/archives/2011/08/entry_459.html | Mr Bean, aka "abstract type materialization"]] (also, see [[JacksonFeatureMaterializedBeans | "Materialized Beans" page]])
+
+=== Features by Release ===
+
+New functionality is being introduced with new releases, and sometimes it is useful to know what is the minimum version that has specific set of functionality you need; or to evaluate whether upgrade to a new version would make sense. To help with this, there are separate release pages for recent (and sometimes upcoming) Jackon releases:
+
+ * Planned [[JacksonRelease19 | 1.9 Features]] (work in progress)
+ * [[JacksonRelease18 | 1.8 Features]] (Apr 2011).
+ * [[JacksonRelease17 | 1.7 Features]] (Jan 2011). Highlights:
+  * [[JacksonFeatureModules | Module interface]] (and multiple [[JacksonModuleProjects | module projects!]]), [[JacksonFeatureJsonFilter | Dynamic filters]], [[JacksonFeatureContextualHandlers | Contextual (de)serializers]]
+ * [[JacksonRelease16 | 1.6 Features]] (Sep 2010). Highlights:
+  * [[JacksonFeatureMaterializedBeans | mr. Bean]], [[JacksonForSmile | Smile ("binary JSON") format]], [[JacksonFeatureBiDirReferences | Bi-directional references]] (parent/child), [[JacksonFeatureUpdateValue  | updateValue]] (not just create)
+ * [[JacksonRelease15 | 1.5 Features]] (Mar 2010). Highlights:
+  * [[JacksonPolymorphicDeserialization | Polymorphic type handling]]
+ * [[JacksonRelease14 | 1.4 Features]] (Dec 2009). Highlights:
+  * [[JacksonJsonViews | JSON Views]]
+ * [[JacksonRelease13 | 1.3 Features]] (Oct 2009)
+ * [[JacksonRelease12 | 1.2 Features]] (Aug 2009). Highlights:
+  * [[JacksonMixInAnnotations | Mix-in Annotations]], [[JacksonFeatureCreators | Use any constructor]] (not just default)
+ * [[JacksonRelease11 | 1.1 Features]] (Jun 2009). Highlights:
+  * [[JacksonJAXBAnnotations | Support for JAXB annotations]], [[JacksonJsonSchemaGeneration | JSON Schema generation]], [[JacksonFieldProperties | Support fields too]] (not just methods)
+ * [[JacksonRelease10 | 1.0 Features]] (May 2009). Hightlights:
+  * 3 fundamental operating models: [[JacksonDataBinding | Full data binding]], [[JacksonTreeModel | JSON Tree model]], [[JacksonStreamingApi | Streaming API]]
+
+=== HOW-TOs, samples ===
+
+Here is some sample code, contributed by Jackson users on mailing lists. It is not intended to define official or canonical way of doing things, but showing possible alternatives -- and if you do end up finding better ways, or have incremental improvement suggestions, please let us know so we can update samples!
+
+ * [[JacksonHowToIgnoreUnknown | How-to Ignore Unknown properties]] in JSON content?
+ * Basic:
+  * [[JacksonSampleUsage | Servlet/javascript sample code]]
+  * [[JacksonSampleSimplePojoMapper | Simple POJO mappper]]
+  * [[http://www.cowtowncoder.com/blog/archives/2011/07/entry_458.html | Dyna-beans?]] (extensible beans)
+ * Intermediate:
+  * [[JacksonSampleDateHandling | Custom date handling]]
+  * [[http://vard-lokkur.blogspot.com/2010/10/json-jackson-serialization-narrowed.html | "Jackson serialization narrowed"]] -- how to exclude informations when serializing objects using [[JacksonJsonViews | JSON views]], {{{@JsonIgnore}}}, [[JacksonMixInAnnotations | mix-in annotations]]
+ * Advanced:
+  * [[JacksonSampleTypeProxy | Jackson Type Proxy]] for extremely dynamic generation of types
+  * [[JacksonSampleQuoteChars | Quoting JSON String characters]] -- in case your clients can not handle all legal Unicode characters.
+  * [[JacksonSampleCustomViewProcessing | Custom JSON View implementation]] (contributed by Andrei V)
+  * [[http://vard-lokkur.blogspot.com/2010/10/json-jackson-to-rescue.html | Jackson to rescue]]: how to handle one-to-many fields from ORM (parent / child)
+  * [[http://stefanhendriks.wordpress.com/2011/02/16/prevent-cross-site-scripting-when-using-json-objects-using-esapi-and-jackson-framework-1-7-x/ | Prevent cross-site scripting when using JSON objects...]]: How to add custom String serializer to add escaping, quoting, using latest (1.7) features.
+
+=== Term Glossary ===
+
+[[JacksonTermGlossary | Term Glossary]] contains list of commonly referred internal terms, such as names of often-used core classes.
+
+=== Best Practices ===
+
+ * [[JacksonBestPracticeThreadSafety | Thread-safety]]
+ * [[JacksonBestPracticesPerformance | Performance]]
+
+=== Related extension projects ===
+
+Beyond core Jackson project and its deliverables, there are related external projects that can solve problems with third party libaries and data types, and even non-Java JVM languages or non-JSON data formats:
+
+ * [[JacksonModuleProjects | Jackson Modules]] offer pluggable extensions for third-party datatypes or non-Java JVM languages.
+ * [[JacksonOutsideofJSON | Jackson outside of JSON]] page lists projects that aim to support data formats other than JSON, but using Jackson data binding functionality.
+
+=== Forward-looking ===
+
+ * [[JacksonTODO | TODO]] list 
+ * [[JacksonKnownIssues | Known Issues]] (higher level ones: for bugs and feature requests, check out [[http://jira.codehaus.org/browse/JACKSON | Jackson Jira]] at Codehaus)
+
+=== External docs ===
+
+General:
+
+ * [[http://kdpeterson.net/blog/2009/03/easy-json-with-jackson.html | "Easy JSON with Jackson"]]
+ * [[http://djna.wordpress.com/2010/04/08/json-strings-and-java-objects/ | "JSON Strings and Java Objects"]]
+ * [[http://outerthought.org/blog/415-ot.html | "Parsing a large JSON file efficiently and easily"]]
+ * [[http://code.google.com/p/batchfb/wiki/UserGuide | Batchfb User Guide + Basic Jackson Tutorial]] (nice tutorial right after explaining basics of the Lib itself)
+
+Jackson with frameworks:
+
+ * iBeans (Mule):
+  * [[http://blogs.mulesoft.org/using-json-bindings-with-ibeans/ | "Using JSON bindings with iBeans"]]
+ * Restlet:
+  * [[http://wiki.restlet.org/docs_2.0/13-restlet/28-restlet/299-restlet.html | Jackson extension for Restlet]]
+ * Spring:
+  * [[http://rwehner.wordpress.com/2010/06/09/2-ways-to-create-json-response-for-ajax-request-in-spring3/ | "Create JSON response for AJAX request in spring 3.0"]]
+ * Ext-JS (plus others, Spring MVC, Hibernate, ...)
+  * Multiple useful articles at [[http://ahlearns.wordpress.com/ | In the Folds]], including:
+   * [[http://ahlearns.wordpress.com/2011/05/05/ext-js-serialize-date-using-jackson-and-spring-3/ | Ext JS – Serialize Date using Jackson and Spring 3]]
+   * [[http://ahlearns.wordpress.com/2011/05/03/the-journey-for-handling-hibernate-lazy-loading-using-spring-3-mvc-annotations-and-jackson-for-json/ | The Journey for Handling Hibernate Lazy Loading using Spring 3 MVC Annotations and Jackson for JSON]]
+
+
+Jackson with non-Java JVM languages:
+
+ * Groovy:
+  * [[http://groovy.dzone.com/articles/groovy-action-statically-typed | Groovy++ in action: statically typed dynamic dispatch]]
+
+Performance:
+
+ * Performance comparison of [[http://code.google.com/p/thrift-protobuf-compare/wiki/Benchmarking | Protocol Buffers, JSON et al]] formats, libs.
+ * [[http://www.cowtowncoder.com/blog/archives/2009/02/entry_204.html | Basic JSON parsing]] performance in Java (Cowtowncoder.com)
+ * [[http://www.cowtowncoder.com/blog/archives/2009/09/entry_326.html | JSON data binding performance]] with 3 JSON data binding libs: Jackson, Google-gson, Json-lib (Cowtowncoder.com)
+ * On Android:
+  * [[http://ubikapps.net/?p=525 | relative to Protocol Buffers]]
+  * [[http://code.google.com/p/json-benchmark/wiki/AndroidBenchmarks | compared to other Java JSON libs]]
+
+
+----
+CategoryJackson

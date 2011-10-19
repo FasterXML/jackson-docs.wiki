@@ -1,0 +1,13 @@
+== Jackson Module: Joda ==
+
+Guava module for Jackson aims to provide full support for data types of [[http://joda-time.sourceforge.net/ | Joda date/time]] library
+
+Project home page is at [[http://github.com | GitHub]], [[https://github.com/FasterXML/jackson-datatype-joda | jackson-datatype-joda]].
+
+This module requires Jackson 1.8 or above.
+
+-----
+
+Back to [[JacksonModuleProjects]].
+----
+CategoryJackson

@@ -1,0 +1,16 @@
+== Feature: TokenBuffer for efficient buffering of parsed JSON content ==
+
+(see Jira entry [[http://jira.codehaus.org/browse/JACKSON-175 | JACKSON-175]] for details)
+
+One use case that has become much more important over time is that where processing is done in multiple stages, and not in just one pass.
+One obvious example is that of pipelining multiple transformation tasks. Conceptually this can be done by parsing, modifying and writing JSON content; and repeating this multiple times. But since both parsing and generation are relatively expensive operations, it would be beneficial to have an intermediate representation that is equivalent to output of parsing, and that could be used as input for generator.
+
+This is where {{{TokenBuffer}}} comes in. It is essentially a queue of {{{JsonToken}}}s with associated data. Given this, it is trivially easy to both build {{{JsonParser}}}s for "reading" through contents; as well as construct {{{JsonGenerator}}}s that actually append to {{{TokenBuffer}}} instead of writing out JSON. And with these basic operations it is obviously also possible to do data binding to and from {{{TokenBuffer}}}s as well as convert to/from [[JacksonTreeModel | Tree Model]] instances. 
+
+One side benefit of this new utility class is that {{{ObjectMapper.convertValue()}}} should now be quite efficient, since no actual JSON processing is needed: source object is just serialized into {{{TokenBuffer}}}, and result object is constructed out of this buffer.
+
+=== Sample Code ===
+
+Wouldn't it be nice to have examples of what kind of nifty things you can build using {{{TokenBuffer}}}? If you have such sample code, please share!
+----
+CategoryJackson

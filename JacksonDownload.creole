@@ -1,0 +1,245 @@
+== Jackson Download Page ==
+
+=== Artifact Types ===
+
+Jackson versions 1.1 and above come in 4 separate jars, and Jackson versions 1.6 and above in 6:
+
+ * '''Core''' jar contains streaming JSON parser and generator interfaces and implementations
+ * Optional '''Mapper''' jar contains functionality for data binding:
+  * {{{TreeMapper}}} to build "trees" consisting of {{{JsonNode}}}s, and write them as JSON 
+  * {{{ObjectMapper}}} to construct Plain Old Java Objects (POJOs, aka Beans) from JSON, and similarly write Java objects as JSON.
+ * Optional '''jax-rs''' jar contains class(es) needed to make a JAX-RS implementation like [[http://jersey.dev.java.net | Jersey]] use Jackson for simple, convenient and lightning fast binding of JSON to/from Java objects
+  * Jaxrs package depends on mapper jar (and transitively on core as well)
+  * Jaxrs is ''only needed'' if you use Jackson via JAX-RS, and not for stand-alone usage
+ * Optional '''xc''' (Xml Compatibility) jar (added for 1.1) contains classes needed to add XML compatibility support such as:
+  * Ability to use [[JacksonJAXBAnnotations | JAXB annotations]] (instead of or in addition to [[JacksonAnnotations | basic Jackson annotations]])
+ * Optional '''MrBean''' jar ({{{jackson-mrbean}}}) contains functionality for [[JacksonFeatureMaterializedBeans | Materialized Beans]] -- ability to let Jackson create implementation classes (not just instances!) for interfaces and abstract classes. Depends on '''mappper''' and '''core''' modules
+ * Optional '''Smile''' jar ({{{jackson-mrbean}}}) contains support for JSON-compatible binary format called [[JacksonBinaryFormat | "Smile"]]. It depends on '''core''' module.
+
+* Jackson 1.6 added a new one, '''jackson-all''' jar that contains contents of all the other jars; this may be more convenient to use and upgrade than set of separate jars, for some use cases (or as source when building subsets that only contain specific classes you need)
+* Jackson 1.9 further added one more, '''jackson-mini''', jar that contains minimized set of things from the core jar; specifically excluding following things, to reduce jar size by 40%:
+ * License files
+ * Annotations
+
+Note that for streaming parsing/writing of JSON, core package can be used without the other jars.
+
+=== Versioning Strategy ===
+
+Jackson versioning follows guidelines similars to ones [[http://wiki.eclipse.org/Version_Numbering | Eclipse]] project uses, so that:
+
+ * Major version upgrade indicates incompatible changes.
+  * You MUST recompile (and re-test) your application or service when upgrading to a new major version
+  * Major version upgrades occur rarely
+ * Minor version upgrade indicates added functionality, but without removing existing functionality
+  * It is possible that observed behavior changes, but this should usually not cause compatibility problems
+  * Changes are binary compatible so it is possible -- although not recommended -- to just upgrade jar. Instead, you should recompile application, and re-test code that uses Jackson
+ * Patch version upgrades are strictly for bug fixes, and no new functionality is added
+  * Only changes to observed behavior is to fix broken behavior
+  * Upgrade by swapping jars should work without problems
+
+==== Dynamic version detection ====
+
+Starting with Jackson 1.6, major components of the system (like {{{ObjectMapper}}} and {{{JsonFactory}}} implement {{{org.codehaus.jackson.Versioned}}} interface, which defines methods '''version()''' that returns {{{Version}}} object to indicate which version corresponding package is. This can be useful for third party libraries that can use different versions of Jackson with different levels of support; or to verify more accurately which version is and can be used (above and beyond what version management systems can offer).
+
+=== Dependency handling ===
+
+Jackson comes with Maven "pom"-files (and is available via [[http://repository.codehaus.org/org/codehaus/jackson | Codehaus Maven2 repo]],
+which gets synced with main Maven2 repository).
+
+The only dependencies are:
+
+ * Core and mapper require JDK 5
+ * Mapper jar depends on core jar
+ * Jax-rs, Jackson-xc and jackson-mrbean jars depend on mapper jar
+
+All jars are also first-class OSGi bundles with the usual import and export declarations.
+
+==== Maven: snapshots ====
+
+Snapshot versions can be used by adding following Maven dependencies in your projects pom.xml:
+
+{{{
+ <repositories>
+  <repository>
+   <id>codehaus-snapshots</id>
+   <url>http://snapshots.repository.codehaus.org</url>
+  </repository>
+ </repositories>
+
+ <dependencies>
+  <dependency>
+   <groupId>org.codehaus.jackson</groupId>
+   <artifactId>jackson-mapper-asl</artifactId>
+   <version>1.9.0-SNAPSHOT</version>
+  </dependency>
+ </dependencies>
+}}}
+
+
+=== Licensing ===
+
+Jackson is dual-licensed under two alternative popular Open Source licenses: Apache (AL 2.0) and GNU Lesser GPL (LGPL 2.1). You choose one or the other, as necessary (if you want to redistribute the code -- for use, you do not need license), and abide by the license rules as defined by the respective license agreement (and only that one).
+
+All code contributions must be licensable under these two licenses.
+
+=== Source ===
+
+Is available from [[http://xircles.codehaus.org/projects/jackson/repo | Codehaus Jackson SVN repository]].
+
+=== Repositories ===
+
+== Downloads ==
+
+=== Latest stable version ===
+
+Current stable branch is [[JacksonRelease19 | 1.9]], and the latest version 1.9.0:
+
+ * Released: 04-Oct-2011
+ * Documentation:
+  * [[JacksonRelease19 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.9.0/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.9.0/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.9.0/jackson-src-1.9.0.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.9.0/jackson-src-1.9.0.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.9.0/jackson-core-asl-1.9.0.jar | core-asl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.9.0/jackson-mapper-asl-1.9.0.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.9.0/jackson-core-lgpl-1.9.0.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.9.0/jackson-mapper-lgpl-1.9.0.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.9.0/jackson-jaxrs-1.9.0.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.9.0/jackson-xc-1.9.0.jar | jax-xc]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mrbean/1.9.0/jackson-mrbean-1.9.0.jar | mrbean]] (bean materializer)
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-smile/1.9.0/jackson-smile-1.9.0.jar | Smile]] (binary format)
+  * Jackson [[http://jackson.codehaus.org/1.9.0/jackson-all-1.9.0.jar | All]] (includes contents of all above jars)
+  * Jackson [[http://jackson.codehaus.org/1.9.0/jackson-mini-1.9.0.jar | Mini]] includes contents of '''jackson-core''' except for Annotations, license files, and is meant for environments where size should be minimized (like mobile devices)
+  * [[http://jackson.codehaus.org/1.9.0/smile-tool-1.9.0.jar | Smile Tool]] (command-line tool for converting Smile to/from JSON)
+
+=== Latest stable versions of earlier branches ===
+
+[[JacksonRelease18 | 1.8]] branch: 1.8.6
+
+ * Released: 04-Oct-2011
+ * Documentation:
+  * [[JacksonRelease18 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.8.6/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.8.4/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.8.6/jackson-src-1.8.6.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.8.6/jackson-src-1.8.6.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.8.6/jackson-core-asl-1.8.6.jar | core-asl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.8.6/jackson-mapper-asl-1.8.6.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.8.6/jackson-core-lgpl-1.8.6.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.8.6/jackson-mapper-lgpl-1.8.6.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.8.6/jackson-jaxrs-1.8.6.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.8.6/jackson-xc-1.8.6.jar | jax-xc]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mrbean/1.8.6/jackson-mrbean-1.8.6.jar | mrbean]] (bean materializer)
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-smile/1.8.6/jackson-smile-1.8.6.jar | Smile]] (binary format)
+  * Jackson [[http://jackson.codehaus.org/1.8.6/jackson-all-1.8.6.jar | All]] (includes contents of all above jars): 
+  * [[http://jackson.codehaus.org/1.8.6/smile-tool-1.8.6.jar | Smile Tool]] (command-line tool for converting Smile to/from JSON)
+
+[[JacksonRelease17 | 1.7]] branch: 1.7.9
+
+ * Released: 12-Aug-2011
+ * Documentation:
+  * [[JacksonRelease17 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.7.9/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.7.9/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.7.9/jackson-src-1.7.9.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.7.9/jackson-src-1.7.9.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.7.9/jackson-core-asl-1.7.9.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.7.9/jackson-mapper-asl-1.7.9.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.7.9/jackson-core-lgpl-1.7.9.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.7.9/jackson-mapper-lgpl-1.7.9.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.7.9/jackson-jaxrs-1.7.9.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.7.9/jackson-xc-1.7.9.jar | jax-xc]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mrbean/1.7.9/jackson-mrbean-1.7.9.jar | mrbean]] (bean materializer)
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-smile/1.7.9/jackson-smile-1.7.9.jar | Smile]] (binary format)
+  * Jackson [[http://jackson.codehaus.org/1.7.9/jackson-all-1.7.9.jar | All]] (includes contents of all above jars): 
+  * [[http://jackson.codehaus.org/1.7.9/smile-tool-1.7.9.jar | Smile Tool]] (command-line tool for converting Smile to/from JSON)
+
+[[JacksonRelease16 | 1.6]] branch: 1.6.9
+
+ * Released: 04-Aug-2011
+ * Documentation:
+  * [[JacksonRelease16 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.6.9/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.6.6/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.6.9/jackson-src-1.6.9.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.6.9/jackson-src-1.6.9.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.6.9/jackson-core-asl-1.6.9.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.6.9/jackson-mapper-asl-1.6.9.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.6.9/jackson-core-lgpl-1.6.9.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.6.9/jackson-mapper-lgpl-1.6.9.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.6.9/jackson-jaxrs-1.6.9.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.6.9/jackson-xc-1.6.9.jar | jax-xc]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mrbean/1.6.9/jackson-mrbean-1.6.9.jar | mrbean]] (bean materializer)
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-smile/1.6.9/jackson-smile-1.6.9.jar | Smile]] (binary format)
+  * Jackson [[http://jackson.codehaus.org/1.6.9/jackson-all-1.6.9.jar | All]] (includes contents of all above jars): 
+
+[[JacksonRelease15 | 1.5]] branch: 1.5.8
+
+ * Released: 21-Dec-2010
+ * Documentation:
+  * [[JacksonRelease15 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.5.8/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.5.7/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.5.8/jackson-src-1.5.8.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.5.8/jackson-src-1.5.8.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.5.8/jackson-core-asl-1.5.8.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.5.8/jackson-mapper-asl-1.5.7.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.5.8/jackson-core-lgpl-1.5.8.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.5.8/jackson-mapper-lgpl-1.5.8.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.5.8/jackson-jaxrs-1.5.8.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.5.8/jackson-xc-1.5.8.jar | jax-xc]]
+
+[[JacksonRelease14 | 1.4]] branch: 1.4.5
+
+ * Released: 25-Jun-2010
+ * Documentation:
+  * [[JacksonRelease14 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.4.5/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.4.2/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.4.5/jackson-src-1.4.5.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.4.5/jackson-src-1.4.5.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.4.5/jackson-core-asl-1.4.5.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.4.5/jackson-mapper-asl-1.4.5.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.4.5/jackson-core-lgpl-1.4.5.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.4.5/jackson-mapper-lgpl-1.4.5.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.4.5/jackson-jaxrs-1.4.5.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.4.5/jackson-xc-1.4.5.jar | jax-xc]]
+
+
+[[JacksonRelease13 | 1.3]] branch: 1.3.5
+
+ * Released: 18-Feb-2010
+ * Documentation:
+  * [[JacksonRelease13 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.3.5/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.3.5/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.3.5/jackson-src-1.3.5.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.3.5/jackson-src-1.3.5.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.3.5/jackson-core-asl-1.3.5.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.3.5/jackson-mapper-asl-1.3.5.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.3.5/jackson-core-lgpl-1.3.5.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.3.5/jackson-mapper-lgpl-1.3.5.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.3.5/jackson-jaxrs-1.3.5.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.3.5/jackson-xc-1.3.5.jar | jax-xc]]
+
+[[JacksonRelease12 | 1.2]] branch: 1.2.1
+
+ * Released: 03-Oct-2009
+ * Documentation:
+  * [[JacksonRelease12 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.2.1/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.2.1/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.2.1/jackson-src-1.2.1.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.2.1/jackson-src-1.2.1.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.2.1/jackson-core-asl-1.2.1.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.2.1/jackson-mapper-asl-1.2.1.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.2.1/jackson-core-lgpl-1.2.1.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.2.1/jackson-mapper-lgpl-1.2.1.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.2.1/jackson-jaxrs-1.2.1.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.2.1/jackson-xc-1.2.1.jar | jax-xc]]
+
+[[JacksonRelease11 | 1.1]] branch: 1.1.2
+
+ * Released: 31-Jul-2009
+ * Documentation:
+  * [[JacksonRelease11 | Feature Set]]
+  * [[http://jackson.codehaus.org/1.1.2/release-notes/VERSION | Release Notes]]
+  * [[http://jackson.codehaus.org/1.1.2/javadoc/index.html | JavaDocs]]
+ * Sources: [[http://jackson.codehaus.org/1.1.2/jackson-src-1.1.2.tar.gz | tar.gz]], [[http://jackson.codehaus.org/1.1.2/jackson-src-1.1.2.zip | zip ]]
+ * Deployable jars
+  * ASL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-asl/1.1.2/jackson-core-asl-1.1.2.jar | core-asl]], [[ http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-asl/1.1.2/jackson-mapper-asl-1.1.2.jar | mapper-asl]]
+  * LGPL: [[http://repository.codehaus.org/org/codehaus/jackson/jackson-core-lgpl/1.1.2/jackson-core-lgpl-1.1.2.jar | core-lgpl]], [[http://repository.codehaus.org/org/codehaus/jackson/jackson-mapper-lgpl/1.1.2/jackson-mapper-lgpl-1.1.2.jar | mapper-lgpl]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-jaxrs/1.1.2/jackson-jaxrs-1.1.2.jar | jax-rs]]
+  * ASL/LGPL [[http://repository.codehaus.org/org/codehaus/jackson/jackson-xc/1.1.2/jackson-xc-1.1.2.jar | jax-xc]]
+
+=== Earlier versions ===
+
+Older versions can be found from [[http://repository.codehaus.org/org/codehaus/jackson | Codehaus Maven2 repository]].
+
+----
+CategoryJackson

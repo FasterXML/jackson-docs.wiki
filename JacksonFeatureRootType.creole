@@ -1,0 +1,31 @@
+== Feature: Define actual type of Root Object (for serialization) ==
+
+(see Jira entry [[http://jira.codehaus.org/browse/JACKSON-195 | JACKSON-195]] for more details)
+
+Whereas defining type of the root object during serialization is mandatory and explicit, prior to [[JacksonRelease15 | Jackson 1.5]], there was no way to force nominal type of serialized root object: type was always taken to be the actual runtime type.
+
+This feature simply means that it is possible to override this type detection, by defining which type should be used for serialization purposes. Type has to be a super type of actual value (or type itself) -- this is obvious, but worth mentioning; it will be verified and if an incompatible type is used, exception thrown.
+
+Without further ado, let's consider a case of type {{{MyBean}}}, which is an interface, and {{{MyBeanImpl}}} that implements it. With 1.5, you can serialize an instance as {{{MyBean}}} (possibly ignoring auto-detectable properties {{{MyBeanImpl}}} would have):
+
+{{{
+ObjectMapper mapper = new ObjectMapper();
+MyBeanImpl instance = new MyBeanImpl();
+String json = mapper.typedWriter(MyBean.class).writeValueAsString();
+}}}
+
+which does what is expected.
+
+=== ObjectWriter? What's that? ===
+
+Ok, so the most interesting thing with code above is the new 1.5-only type {{{ObjectWriter}}}. What is it?
+
+It is a builder object (specifically, of [[http://en.wikipedia.org/wiki/Fluent_interface | fluent interface]] kind) to be used for building actual writers with specified per-instance configuration. But why separate interface beyond {{{ObjectMapper}}}?
+Because of two issues:
+
+ * Having configuration-altering setters would make {{{ObjectMapper}}} mutable, and non-thread-safe (existing methods are to ALWAYS be called strictly before any serialization / deserialization!)
+ * Having to pass per-call configuration elements (root type, view, ...) as argument to 'write' methods causes combinatorial explosion
+
+Using Fluent Interface is a somewhat elegant solution: resulting writers are always immutable (new instance is created for different configuration settings), lightweight, and only have fixed set of write methods; one that is not dependant on number of configurable settings. So going forward, it should be much simpler to add new per-serialization settings if and as need be: for example, version number to use for filtering.
+----
+CategoryJackson

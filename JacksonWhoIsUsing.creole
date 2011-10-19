@@ -1,0 +1,70 @@
+## page was renamed from WhoIsUsingJackson
+This page captures some of the users and uses for [[JacksonHome|Jackson]].  If you'd like to have your company of product included (or excluded), just send a note to info@fasterxml.com .
+
+== Frameworks ==
+
+=== Web Service Frameworks ===
+
+Most major JSON-enabled web services frameworks use or support Jackson. Here are ones we are aware of:
+
+||  ||'''Framework''' ||'''By''' ||
+|| || [[http://jersey.dev.java.net|Jersey]] (JAX-RS) || [[http://java.sun.com|Oracle (nee Sun)]] ||
+|| || [[http://www.jboss.org/resteasy/ | RESTEasy]] (JAX-RS) || [[http://www.redhat.com | Red Hat / JBoss]] ||
+|| {{http://wiki.restlet.org/resources/skins/restlet/images/restlet-logo.gif}} || [[http://wiki.restlet.org/docs_2.0/13-restlet/28-restlet/299-restlet.html | Restlet]] (Restlet API, JAX-RS) || [[http://restlet.org | Restlet.org]] ||
+|| {{http://incubator.apache.org/wink/images/wink2-s.png}} || [[http://incubator.apache.org/wink/ | Apache Wink]] || [[http://apache.org | Apache]] ||
+
+=== General Frameworks ===
+
+||  ||'''Framework''' ||'''By''' ||
+|| {{http://www.mulesoft.com/sites/default/files/mulesoft-logo-final.gif}} || [[http://www.mulesoft.com/mule-esb-open-source-esb | Mule ESB]] ([[http://www.mulesoft.org/display/IBEANS/Home | iBeans integration]]) || [[http://www.mulesoft.com/ | MuleSoft]] ||
+|| || [[http://www.springsource.org/documentation | Spring]], [[http://spring-json.sourceforge.net/ | JSON view for Spring MVC]] (version 3.0) || [[http://www.springsource.com/ | SpringSource]] ||
+
+== Corporations ==
+
+||'''Logo''' ||'''Who''' ||'''What''' ||
+|| || [[http://www.amazon.com|Amazon.com]] || [[http://aws.amazon.com/ | AWS]] (amongst others) ||
+|| || [[http://at-software.com/industrial-electronics.html|AT Software]] ||JSON support for a remote maintenance system ||
+|| || [[http://www.gapinc.com| Gap Inc. Direct]] (GAP online) || Internal pricing systems ||
+|| {{http://www.ning.com/favicon.ico}} || [[http://www.ning.com/ | Ning]] || Social networking system infrastructure ||
+|| {{attachment:topaz-hotels-logo.gif}} ||[[http://www.topazhotelservices.com/|Topaz Hotel Services]] ||Back end for Dojo/AJAX widgets in booking engine and client relationship pages. ||
+|| {{http://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/200px-NASA_logo.svg.png}} || [[http://www.nasa.gov/ | NASA]] || [[http://worldwind.arc.nasa.gov/java/ | World Wind (Java SDK)]] ||
+
+== Open Source Projects ==
+
+=== Apache Projects ===
+
+[[http://apache.org | Apache Software Foundation]] has multiple projects using Jackson, including:
+
+||'''Logo''' ||'''Project''' ||'''What''' ||
+||  || [[http://camel.apache.org/json.html | Camel]] || enterprise integration ||
+|| {{http://hadoop.apache.org/images/hadoop-logo.jpg}} || [[http://hadoop.apache.org/ | Hadoop]] || used with [[http://hadoop.apache.org/avro/ | Avro]]  for handling JSON-based definition of data format ||
+
+=== Codehaus Projects ===
+
+[[http://codehaus.org | Codehaus]] likewise has multiple projects that use Jackson, for example:
+
+ * [[http://enunciate.codehaus.org|Enunciate]] web service framework
+ * [[http://milyn.codehaus.org | Milyn]] project (enterprise data integration platform), [[http://smooks.org | Smooks]] component, for data transformations, integration.
+
+=== GoogleCode Projects ===
+
+[[http://code.google.come | Google Code]] also has projects that use Jackson, for example:
+
+||'''Logo''' ||'''Who''' ||'''What''' ||
+|| {{http://www.gstatic.com/codesite/ph/images/defaultlogo.png}}  || [[http://code.google.com/p/jsonrpc4j/ | JsonRPC4j]] || RPC framework based on JSON ||
+|| {{http://www.gstatic.com/codesite/ph/images/defaultlogo.png}} || [[http://code.google.com/p/protostuff/ | Protostuff]] || JSON extensions for Google [[http://code.google.com/p/protobuf/ | Protocol Buffers]] ||
+|| {{http://www.gstatic.com/codesite/ph/images/defaultlogo.png}} || [[http://code.google.com/p/ektorp/ | Ektorp]] || Object persistence layer on top of [[http://couchdb.apache.org/ | CouchCB]] ||
+|| || [[http://code.google.com/p/batchfb/ | BatchFB]]  || Java API for Facebook with automatic batching ||
+
+=== Other Open Source Projects ===
+
+||'''Logo''' ||'''Who''' ||'''What''' ||
+|| || [[http://project.carrot2.org/ | Carrot2]] project || Framework for building search/clustering engines ||
+|| {{http://www.compass-project.org/images/compassheader3.png}} || [[http://www.compass-project.org/ | Compass]] project || Search engine framework ||
+|| || [[http://www.governerp.org/|GovernERP]] || for JSON/REST support ||
+|| {{http://www.fabric3.org/images/fabric3_logotype.jpg}} || [[http://www.fabric3.org/overview.html | Fabric3]] || Service virtualization platform ||
+|| || [[http://java-json-rpc.sourceforge.net/ | Java-JSON-RPC]] || JSON-RPC implementation ||
+||  || [[http://www.openanzo.org/ | Open Anzo]] || Semantic Application Middleware ||
+
+----
+CategoryJackson

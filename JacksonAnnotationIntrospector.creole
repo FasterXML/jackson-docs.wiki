@@ -1,0 +1,19 @@
+== Jackson Glossary: JacksonAnnotationIntrospector ==
+
+ * Package: {{{org.codehaus.jackson.map.introspect}}}
+ * Jar: {{{jackson-mapper}}}
+
+=== Role ===
+
+{{{JacksonAnnotationIntrospector}}} is an AnnotationIntrospector that supports Jackson "native" annotations found from {{{org.codehaus.jackson.annotate}}} and {{{org.codehaus.jackson.map.annotate}}} packages.
+
+=== Usage ===
+
+General usage is explained on AnnotationIntrospector page.
+
+-----
+
+Back to [[JacksonTermGlossary | Jackson Term Glossary]]
+
+----
+CategoryJackson
