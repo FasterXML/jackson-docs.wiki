@@ -1,1 +1,1 @@
-Welcome to the jackson wiki!
+Welcome to the jackson-docs wiki!
