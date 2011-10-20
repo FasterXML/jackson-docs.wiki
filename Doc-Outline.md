@@ -30,7 +30,7 @@ This page provides an skeletal outline for the documentation effort.
    <li>....</li>
   </ul>
  </li>
- <li>Teaching Jackson (Customize handling, dealing with inheritance, etc)
+ <li>Teaching Jackson To Read (Customize handling, dealing with inheritance, etc)
   <ul>
    <li>JsonView</li>
    <li>Dynamic Filters</li>
