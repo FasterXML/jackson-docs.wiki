@@ -15,5 +15,8 @@ There is a small number of basic ground rules to follow, to ensure that Jackson 
 1. Use "unrefined" (least processed) forms of input: i.e. do not try decorating input sources and output targets:
  * Input: `byte[]` is better if you have it; `InputStream` next best; `Reader` then -- and in every case, do NOT try reading input into String!
  * Output: `OutputStream` is best; `Writer` second best; calling `writeValueAsString()` is the least efficient (why construct intermediate String?)
- * Reason for above: Jackson is very good at finding the most efficient (sometimes zero-copy) way to consume/produce JSON encoded data -- let it do its magic
-1. 
+ * Rationale: Jackson is very good at finding the most efficient (sometimes zero-copy) way to consume/produce JSON encoded data -- let it do its magic
+1. If you need to re-process, replay, don't re-parse
+1. Use ObjectReader.readValues for sequences
+1. Prefer 'ObjectReader'/'ObjectWriter' over 'ObjectMapper'
+ 
