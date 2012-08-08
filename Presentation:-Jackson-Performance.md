@@ -144,4 +144,4 @@ if you are after maximal performance.
 With "extreme" combinations such as listed above, use of plain old JSON can meet or exceed performance of fast binary formats such as `protobuf`, `thrift` or `avro`.
 And with `Smile`, both processing speed and data sizes can exceed alternatives (as small, even faster!).
 
-
+Although not all combinations discussed above are included, [JVM Serializers benchmark](https://github.com/eishay/jvm-serializers) can give some idea for improvements, as it includes results for JSON/Smile, Streaming-API/databind/Afterburner combinations.
