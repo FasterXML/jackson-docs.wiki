@@ -8,5 +8,7 @@ Although Jackson JSON Processor is fast right out-of-the-box, with default setti
 
 There is a small number of basic ground rules to follow, to ensure that Jackson processes things at optimal level. These are things that you should "do anyway", even if you do not have actual performance problems: think of them as an interpretation of the "Boy Scout Rule" ("Always leave the campground cleaner than you found it").
 
-# Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory (streaming API)
+1. Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory (streaming API)
+ * To a lesser degree, you may also want to reuse `ObjectReader` and `ObjectWriter` instances -- this is just some icing on the cake, but they are fully thread-safe and reusable
+
 
