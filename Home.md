@@ -1,3 +1,3 @@
 # Documents Available
 
-* [Presentations]
+* [Presentations](https://github.com/FasterXML/jackson-docs/Presentations)
