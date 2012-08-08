@@ -209,11 +209,21 @@ annotation will be added to list of properties to ignore for the value type (if 
 
 ### Improved config for ObjectReader/ObjectWriter
 
-TODO
+Starting with 2.0, it is finally possible to configure `DeserializationFeature` and `SerializationFeature` settings on per-call basis, cleanly and safely. But additionally everything that is dynamically changeable (meaning changing effects actual operation -- some things are not dynamically changeable as they change actual cached serializers; one example being mix-in annotations) can now be changed with `withXxx()` methods that `ObjectReader` and `ObjectWriter` add.
 
-### JsonSeriaizer.isEmpty()
+For example; to write "JAXB compatible" structure, where root-name wrapping is used (but only on some cases), you could do:
 
-TODO
+    String json = writer
+      .with(SerializationFeature.WRAP_ROOT_VALUE)
+      .withRootName("wrapper")
+      .writeValueAsString(value);
+
+and get expected results. Check out Javadocs for all the options.
+
+### JsonSerializer.isEmpty()
+
+Another nice if minor improvement is the ability to let (custom) `JsonSerializer` implementations to determine whether a given value is considered "empty", for purpose of optional filtering of empty values.
+By default null references are considered empty, as well as a small number of general cases (empty `Collection`s, arrays, `Map`s). But this extension mechanism can be used to support any other type that has some concept of "empty".
 
 ## Jackson 2.0 Data format support
 
@@ -223,9 +233,20 @@ Here is a high-level overview of all data formats that Jackson 2.0 supports, eit
 
 1. JSON -- the baseline format that Jackson supports out-of-the-box
 1. [Smile](https://github.com/FasterXML/jackson-dataformat-smile) (since 1.6) -- 100% feature parity, compatibility with JSON at Streaming API level
+ * Very mature, stable; extensive production deployments (used by Elastic Search, for example)
 1. [BSON](https://github.com/michel-kraemer/bson4jackson) (since ~1.7): support for BSON, JSON-like data format used by MongoDB
  * external project (not under FasterXML), implemented by Michel Kramer (with help from Jackson team)
+ * Wide usage, considered stable
 1. XML (since 1.8)
+ * Builds on standard STAX API: i.e. parsing/generation using [Woodstox](http://woodstox.codehaus.org) or [Aalto](https://github.com/FasterXML/aalto-xml)
+ * High-performance, slightly faster than JAXB (using same underlying parser/generator), although not up to JSON speed (+50% time spent?)
+ * Is being adopted more and more: XML is the most challenging "non-JSON" format to support, but we are getting there as a good alternative to JAXB
+ * Due to XML/JSON impedance, requires use of `XmlMapper`, in addition to `XmlFactory` -- also means that use of Streaming API with XML is not necessarily useful (just use standard XML STAX API)
 1. CSV (1.9 (preliminary), 2.0 (full)
+ * Considered biggest potential growth area: basic implementation exists
+ * Reasonably efficient: limited testing suggests speed similar to XML or better (much due to more compact output)
+ * Requires use of new `Schema` object, which simply defines Name/Column mapping; can construct from POJO, or programmatically
+ * Needs users! (feedback, suggestions!)
 1. YAML (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
-
+ * Newest addition: relatively easy addition, should be more mature than age implies
+ * Performance significant lower than that of JSON, XML or CSV: limited by SnakeYAML which works well, correctly, but not very efficiently.
