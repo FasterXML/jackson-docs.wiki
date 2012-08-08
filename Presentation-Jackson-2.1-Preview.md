@@ -71,6 +71,17 @@ Whether you can use this feature obviously depends on who you are interacting wi
 
 But there are other small but meaningful improvements that should add up, to make 2.1 the Fastest Jackson Version Ever.
 
+## Chunked Binary value reads, writes (JsonParser / JsonGenerator)
+
+Although Jackson comes with nice support for binary payload (either Base64, as in textual formats like JSON; or native for formats like `Smile`), there is one limitation casused by initial API design: you have to read/write the whole value as one big BLOB, regardless of size of that value. This is problematic if you are planning to design a data exchange protocol that deals with hundred-meg sized blobs (like, say, `rdist` or such)
+
+Jackson 2.1 extends API to allow incremental reading and writing of binary content; and support is added in JSON and `Smile` modules initially (since it is more challenging and usually less useful for others).
+
+New methods are:
+
+* `JsonReader.readBinaryValue(,,,)`
+* `JsonWriter.writeBinaryValue(...)`
+
 ## ObjectReader and ObjectWriter pre-fetch (de)serializers
 
 One small improvement is that when possible, `ObjectReader` and `ObjectWriter` will try to fetch the matching `JsonSerializer` or `JsonDeserializer` that is needed, ahead of time, and keep on using it (as long as configuration does not change).
