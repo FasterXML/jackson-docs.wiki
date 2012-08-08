@@ -1,6 +1,8 @@
 # Turbo-charging Jackson
 
-Although Jackson JSON Processor is fast right out-of-the-box, with default settings and common usage patterns, there are ways to make it process things even faster. This presentation looks at couple of things you can use that can make a big difference in performance, for cases where every last drop of CPU power is needed.
+Although [Jackson JSON Processor](http://wiki.fasterxml.com/JacksonHome) is fast out-of-the-box, with default settings and common usage patterns, there are ways to make it process things even faster.
+
+This presentation looks at couple of things you can use that can make a big difference in performance, for cases where every last drop of CPU power matters.
 
 ## Basics: Things You Should Do Anyway
 
