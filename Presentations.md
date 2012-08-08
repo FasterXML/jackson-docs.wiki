@@ -3,8 +3,8 @@
 ## Presentations by the Team
 
 * Jackson User's California meetup, 07-Aug-2012:
-** [Jackson 2.0 Overview](PresentationJackson20)
-** [Jackson 2.1 Sneak peek](PresentationJackson21Preview)
-** [Turbo-charging Jackson Performance](PresentationJacksonPerformance)
-** [Jackson Modules 2.0 (overview)](PresentationJacksonModules20)
+ * [Jackson 2.0 Overview](PresentationJackson20)
+ * [Jackson 2.1 Sneak peek](PresentationJackson21Preview)
+ * [Turbo-charging Jackson Performance](PresentationJacksonPerformance)
+ * [Jackson Modules 2.0 (overview)](PresentationJacksonModules20)
 
