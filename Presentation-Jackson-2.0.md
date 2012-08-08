@@ -34,17 +34,125 @@ The rough summary of clean-up changes that started Jackson 2.0 development is:
 ## New feature: full handling of Object Graphs
 
 Throughout development of Jackson 1.x, one feature proved too hard to solve: that of automatically serializing and deserializing object graphs that may contain cyclic references.
+Although partial solutions have been added -- Jackson 1.6 added support for so-called back references, which allows handling of parent/child type of references -- they have limited applicability.
+
 One big part of the problem is figuring out what inclusion mechanism to use: since JSON does not have 'natural' mechanism for embedding metadata (XML, for example, makes it somewhat natural to use attributes for metadata, and elements for data), one has to consider carefully details of adding metadata (like Object Id) along with actual data (object properties).
 
-With 2.0, we decided to go back to the drawing board and think of existing features that might help model Object Identity; and realized that the closest applicable 
+With 2.0, we decided to go back to the drawing board and think of existing features that might help model Object Identity; and realized that the closest applicable is the way that Type Information is handled.
+As a result, one new annotation -- `@JsonIdentityInfo` -- was added to indicate types of Objects for which Object Identity handling is enabled, as well as details of how Id values are produced.
+
+The way @JsonIdentityInfo works is as follows:
+
+* Object Id is always included as a property (with configurable name). This means that output shape must be JSON Object; and means that currently identity of Java Collections, Arrays and Maps can not be handled
+* First instance of an Object is serialized completely (including Object Id); further references are serialized using Object Id itself
+* Object ids can be either `generated` (Jackson creates ids on the fly), as either `UUID`s or sequence numbers (`int`s); or `provided`, in which case Object itself provides the value through property (field value or getter).
+
+An example annotation looks like:
+
+    @JsonIdentityInfo(generator=ObjectIdGenerators.IntSequenceGenerator.class, property="@id")
+    public class Identifiable {
+      public String name;
+      public Identifiable bestFriend;
+    }
+
+and could produce JSON output like:
+
+    {
+      "@id" : 1,
+      "name" : "Bob",
+      "bestFriend" : {
+         "@id" : 2,
+         "name" : "Bill"
+         "bestFriend" : 1
+      }
+    }
+
+for case where two `Identifiable` objects were referencing each other.
+
+This case uses 'generated' id, using basic `int` sequence: the main difference from 'provided' case is that the "id property" that annotation presents does NOT have actual property in class. An alternative POJO definition could be:
+
+    @JsonIdentityInfo(generator=ObjectIdGenerators.PropertyGenerator.class, property="id")
+    public class Identifiable2 {
+      public String name;
+      public Identifiable bestFriend;
+      public int id; // or getter/setter; instances must initialize value for serialization
+    }
+
+in which case class itself needs to provide the id value, and Jackson will use it as-is.
+
+Limitations to handling are currently:
+
+* Types handled must be POJOs; Collections, arrays and Maps can not use Object Identity currently
+ * It may be possible to add support for these types in future (tricky, but possible)
+* No "default Object Id" (unlike with Type Ids): each type must be annotated, directly or using mix-ins; or use custom `AnnotationIntrospector` to indicate types for which Object Ids are to be used
+ * JAXB `XmlID` annotation is supported (via JAXB module)
 
 ## Other Jackson 2.0 features
 
 ### Support Builder-style objects
 
+Builder-style of construction has been gaining popularity in Java world; Jackson itself uses similar approach for creating and configuring `ObjectReader` and `ObjectWriter` instances.
+
+An example of how to support Builder-style construction:
+
+    @JsonDeserialize(builder=ValueBuilder.class) // important!
+    public class Value {
+      private final int x, y;
+      protected Value(int x, int y) {
+        this.x = x;
+        this.y = y;
+      }
+    }
+    public class ValueBuilder {
+      private int x, y;
+
+      // can use @JsonCreator to use non-default ctor, inject values etc
+      public ValueBuilder() { }
+
+      // if name is "withXxx", works as is: otherwise use @JsonProperty("x") or @JsonSetter("x")!
+      public ValueBuilder withX(int x) {
+        this.x = x;
+        return this; // or, construct new instance, return that
+      }
+      public ValueBuilder withY(int y) {
+        this.y = y;
+        return this;
+      }
+      public Value build() {
+        return new Value(x, y);
+      }
+    }
+
+so the important thing is to add annotation in POJO being created; and it needs to point to Builder class.
+The default naming convention assumes "withXxx()" method, but this is configurable.
+
 ### JsonView for deserialization
 
+Jackson 1.x only supported use of JSON Views for serialization: 2.0 adds symmetric support for deserialization; active view defined via `ObjectReader` (similar to `ObjectWriter` for serialization)
+
+Usage can look like:
+
+    Value v = mapper
+     .reader(Value.class)
+     .withView(MyView.class) 
+     .readValue(json);
+
+which also demonstrates New and Improved way to construct and configure `ObjectReader`s (and `ObjectWriter` works similarly).
+
 ### Annotation Bundles
+
+One simple but "ergonomic" improvement is ability to use `@JacksonAnnotationInside` meta-annotation, which causes target annotation to be consider a "bundle", meaning that annotations it has will be applied as if they were directly used on the target class. End result is that you can basically create your own annotations to be used in place of a set of Jackson annotations, to simplify configuration as well as to hide direct Jackson annotation dependencies.
+
+    @Retention(RetentionPolicy.RUNTIME) // required by JDK to retain during runtime
+    @JacksonAnnotationsInside
+    @JsonInclude(Include.NON_NULL) // only include non-null properties
+    @JsonPropertyOrder({ "id", "name" })
+    private @interface StdAnnotations
+
+and then you can do:
+
+    @StdAnnotations
+    public class Value { }
 
 ### @JsonUnwrapped.prefix, .suffix
 
@@ -69,6 +177,5 @@ Here is a high-level overview of all data formats that Jackson 2.0 supports, eit
 1. XML (since 1.8)
 1. CSV (1.9 (preliminary), 2.0 (full)
 1. YAML (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
-
 
 
