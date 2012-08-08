@@ -28,3 +28,5 @@ Note that guidelines are shown in loosely decreasing order of importance.
 1. Prefer 'ObjectReader'/'ObjectWriter' over 'ObjectMapper'
  * `ObjectReader` and `ObjectWriter` are safer to use -- they are fully immutable and freely shareable between threads -- but they can also be bit more efficient, since they can avoid some of the lookups that `ObjectMapper` has to do
 
+## Specific options for further improving performance: ease vs compatibility
+
