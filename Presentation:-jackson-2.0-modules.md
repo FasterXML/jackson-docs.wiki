@@ -14,6 +14,8 @@
 * [Joda](https://github.com/FasterXML/jackson-datatype-joda) (new with 2.0!)
 * [Guava](https://github.com/FasterXML/jackson-datatype-guava) (incomplete but usable)
 * [High-Performance Primitive Collections (HPPC)](https://github.com/FasterXML/jackson-datatype-hppc) (proof-of-concept; someone complete me!)
+* [org.json](https://github.com/FasterXML/jackson-datatype-json-org) (the "original" JSON library, with `JSONObject` and other types)
+ * 2x-3x faster at data-binding than `org.json` itself! Useful when gradually migrating to Jackson.
 
 ## JVM language support
 
