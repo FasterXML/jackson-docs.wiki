@@ -79,8 +79,14 @@ Jackson 2.1 extends API to allow incremental reading and writing of binary conte
 
 New methods are:
 
-* `JsonReader.readBinaryValue(,,,)`
-* `JsonWriter.writeBinaryValue(...)`
+* `JsonReader.readBinaryValue(OutputStream)`
+* `JsonWriter.writeBinary(InputStream, int expectedLength)`
+
+It may at first seem odd to see `InputStream` and `OutputStream` there: but these turn out to work reasonably well for passing chunks of data back and forth, and without requiring new abstractions.
+
+One thing to note is that there is no natural way to expose this via data-binding API. This means that to use this feature, you have to use [Streaming API](http://wiki.fasterxml.com/JacksonStreamingApi); that is, directly interact with `JsonParser` and `JsonGenerator`.
+
+I will be using this feature heavily myself, in a distributed system that needs to exchange megabyte-sized chunks between peer storage nodes; and will ensure that performance is as good as underlying mechanism (raw inclusion for `Smile`, base64 encoding for JSON) allows.
 
 ## ObjectReader and ObjectWriter pre-fetch (de)serializers
 
@@ -90,4 +96,3 @@ This means that second reading or writing of a value should be bit faster (due t
 
 1. Processing very short/small JSON documents (or, XML/CSV/Smile/BSON)
 1. Heavily multi-threaded cases: some locking may be needed for the root handler lookup (due to caching)
-
