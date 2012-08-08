@@ -8,6 +8,7 @@ So let's have a quick look at what goodies Santa will be bringing this August...
 
 * Formatting changes (mostly by using new (2.0) `@JsonFormat` annotation)
 * Performance improvements
+* Usual bug fixes, support for extensions
 
 ## Formatting changes: "xxx As Object/Array"
 
@@ -87,7 +88,7 @@ Whether you can use this feature obviously depends on who you are interacting wi
 
 But there are other small but meaningful improvements that should add up, to make 2.1 the Fastest Jackson Version Ever.
 
-## Chunked Binary value reads, writes (JsonParser / JsonGenerator)
+### Chunked Binary value reads, writes (JsonParser / JsonGenerator)
 
 Although Jackson comes with nice support for binary payload (either Base64, as in textual formats like JSON; or native for formats like `Smile`), there is one limitation casused by initial API design: you have to read/write the whole value as one big BLOB, regardless of size of that value. This is problematic if you are planning to design a data exchange protocol that deals with hundred-meg sized blobs (like, say, `rdist` or such)
 
@@ -104,7 +105,7 @@ One thing to note is that there is no natural way to expose this via data-bindin
 
 I will be using this feature heavily myself, in a distributed system that needs to exchange megabyte-sized chunks between peer storage nodes; and will ensure that performance is as good as underlying mechanism (raw inclusion for `Smile`, base64 encoding for JSON) allows.
 
-## ObjectReader and ObjectWriter pre-fetch (de)serializers
+### ObjectReader and ObjectWriter pre-fetch (de)serializers
 
 One small improvement is that when possible, `ObjectReader` and `ObjectWriter` will try to fetch the matching `JsonSerializer` or `JsonDeserializer` that is needed, ahead of time, and keep on using it (as long as configuration does not change).
 
