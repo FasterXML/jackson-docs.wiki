@@ -237,16 +237,22 @@ Here is a high-level overview of all data formats that Jackson 2.0 supports, eit
 1. [BSON](https://github.com/michel-kraemer/bson4jackson) (since ~1.7): support for BSON, JSON-like data format used by MongoDB
  * external project (not under FasterXML), implemented by Michel Kramer (with help from Jackson team)
  * Wide usage, considered stable
-1. XML (since 1.8)
+1. [XML](https://github.com/FasterXML/jackson-dataformat-xml) (since 1.8)
  * Builds on standard STAX API: i.e. parsing/generation using [Woodstox](http://woodstox.codehaus.org) or [Aalto](https://github.com/FasterXML/aalto-xml)
  * High-performance, slightly faster than JAXB (using same underlying parser/generator), although not up to JSON speed (+50% time spent?)
  * Is being adopted more and more: XML is the most challenging "non-JSON" format to support, but we are getting there as a good alternative to JAXB
  * Due to XML/JSON impedance, requires use of `XmlMapper`, in addition to `XmlFactory` -- also means that use of Streaming API with XML is not necessarily useful (just use standard XML STAX API)
-1. CSV (1.9 (preliminary), 2.0 (full)
+1. [CSV](https://github.com/FasterXML/jackson-dataformat-csv) (1.9 (preliminary), 2.0 (full)
  * Considered biggest potential growth area: basic implementation exists
  * Reasonably efficient: limited testing suggests speed similar to XML or better (much due to more compact output)
  * Requires use of new `Schema` object, which simply defines Name/Column mapping; can construct from POJO, or programmatically
  * Needs users! (feedback, suggestions!)
-1. YAML (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
+1. [YAML](https://github.com/FasterXML/jackson-dataformat-yaml) (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
  * Newest addition: relatively easy addition, should be more mature than age implies
  * Performance significant lower than that of JSON, XML or CSV: limited by SnakeYAML which works well, correctly, but not very efficiently.
+
+Future plans:
+
+* Avro? (we have some ideas, project)
+* Thrift? (possible -- interesting to see if IDL could be reused)
+* Protobuf (clean spec, compact, gold standard for speed -- doable)
