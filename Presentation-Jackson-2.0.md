@@ -156,13 +156,64 @@ and then you can do:
 
 ### @JsonUnwrapped.prefix, .suffix
 
+Annotation `@JsonUnwrapped` was added in 1.9, but a significant new addition is inclusion of "prefix" and "suffix" properties. They can be used like:
+
+    public class Box {
+      @JsonUnwrapped(prefix="topLeft") Point tl;
+      @JsonUnwrapped(prefix="bottomRight") Point br;
+    }
+    public class Point {
+      int x, y;
+    }
+
+to produce JSON like:
+
+    {
+     "topLeft.x" : 0,
+     "topLeft.y" : 0,
+     "bottomRight.x" : 100,
+     "bottomRight.y" : 80  
+    }
+
+(and obviously handle the same when deserializing)
+
 ### JAX-RS module annotations
+
+With 2.0 version of [JAX-RS JSON Provider](https://github.com/FasterXML/jackson-jaxrs-json-provider), it is finally possible to use some annotations on JAX-RS Resource methods:
+
+* `@JsonView` (core Jackson annotation) can be used to define JSON View to use for serialization, deserialization
+* `@JSONP` annotation, provided by module, can be used to indicate whether JSONP is used for serialization, and configuring how (method name to use)
+* `@JacksonFeatures` can be used to explicitly enable and/or disable `DeserializationFeature` and `SerializationFeature` setting.
+ * Use it like:
+
+    public class MyResource {
+       // ...
+      @JacksonFeatures(deserializationDisable={ DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES })
+      @POST // and other JAX-RS annotations
+      public void postConfig(ConfigObject ob) {
+        // will not throw an exception on encountering unknown properties
+      }
+    }
+
 
 ### @JsonIgnoreProperties as property annotation
 
+In addition to allowing ignoring of specific properties when serializing/deserializing particular class, it is now possibly to add additional properties to be excluded when serializing POJO-valued properties:
+
+    public class Pojo {
+      @JsonIgnoreProperties({"id"})
+      public class SomeObject; // will be serialized without 'id' property
+    }
+
+annotation will be added to list of properties to ignore for the value type (if any).
+
 ### Improved config for ObjectReader/ObjectWriter
 
+TODO
+
 ### JsonSeriaizer.isEmpty()
+
+TODO
 
 ## Jackson 2.0 Data format support
 
@@ -177,5 +228,4 @@ Here is a high-level overview of all data formats that Jackson 2.0 supports, eit
 1. XML (since 1.8)
 1. CSV (1.9 (preliminary), 2.0 (full)
 1. YAML (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
-
 
