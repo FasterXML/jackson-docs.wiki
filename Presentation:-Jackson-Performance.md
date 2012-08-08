@@ -8,7 +8,7 @@ This presentation looks at couple of things you can use that can make a big diff
 
 (note: this section is inspired by [Jackson Performance: best practices](http://wiki.fasterxml.com/JacksonBestPracticesPerformance) Wiki page at [FasterXML Jackson Wiki](http://wiki.fasterxml.com/JacksonHome)
 
-There is a small number of basic ground rules to follow, to ensure that Jackson processes things at optimal level. These are things that you should "do anyway", even if you do not have actual performance problems: think of them as an interpretation of the "Boy Scout Rule" ("Always leave the campground cleaner than you found it").
+There are some basic ground rules to follow, to ensure that Jackson processes things at optimal level. These are things that you should "do anyway", even if you do not have actual performance problems: think of them as an interpretation of the "Boy Scout Rule" ("Always leave the campground cleaner than you found it").
 Note that guidelines are shown in loosely decreasing order of importance.
 
 1. Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory (streaming API)
