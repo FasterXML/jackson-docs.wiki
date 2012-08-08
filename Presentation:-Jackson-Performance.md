@@ -28,5 +28,32 @@ Note that guidelines are shown in loosely decreasing order of importance.
 1. Prefer 'ObjectReader'/'ObjectWriter' over 'ObjectMapper'
  * `ObjectReader` and `ObjectWriter` are safer to use -- they are fully immutable and freely shareable between threads -- but they can also be bit more efficient, since they can avoid some of the lookups that `ObjectMapper` has to do
 
-## Specific options for further improving performance: ease vs compatibility
+## Specific options for further improving performance
+
+Once you have reviewed "the basics" discussed above, you may want to consider other tasks specifically aimed at further improving performance.
+
+### Ease vs Compatibility
+
+There are two main criteria that differentiate approaches listed below:
+
+1. Ease -- how much work is involved in making the change
+2. Compatibility -- is the resulting system interoperable with "Plain Old JSON" usage?
+
+### Compatible, not so easy: Use Streaming API
+
+The big benefit of [Jackson Databind API](http://wiki.fasterxml.com/JacksonDataBinding) is the ease of use: with just a line or two of code you can convert between POJOs and JSON. But this convenience is not completely free: there is overhead involved in some of the automated processing, such as that of handling POJO property values using Java Reflection API (compared to explicit calls to getters and setters).
+
+So one straight-forward (if laborious) possibility is to rewrite data conversion to use [Jackson Streaming API](http://wiki.fasterxml.com/JacksonStreamingApi).
+With Streaming API one has to construct `JsonParser`s and `JsonGenerator`s, and use low-level calls to read and write JSON as tokens.
+
+If you explicitly rewrite all the conversions to use Streaming API instead of data binding, you may be able to increase through-put by 30-40%; and this without any changes to actual JSON produced.
+But writing and maintaining the low-level code takes time and effort, so whether you want to do this depends on how much you want to invest in getting moderate speedup.
+
+One possible trade-off is that of only rewriting parts of the process; specifically, optimizing most commonly used conversions: these are usually leaf-level classes (classes that have only primitive or String -valued properties). You can achieve this by only writing `JsonSerializer`s and `JsonDeserializer`s for small number of types; Jackson can happily use both its own default POJO serializers, deserializers, and custom overrides for specific types.
+
+### Non-compatible, easy: Smile binary "JSON"
+
+### Non-compatible, easy: POJOs as JSON Arrays (Jackson 2.1)
+
+### Compatible, easy: Afterburner
 
