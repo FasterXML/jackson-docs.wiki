@@ -19,13 +19,51 @@ The rough summary of clean-up changes that started Jackson 2.0 development is:
 
 1. Moving code, projects to GitHub
  * Existing Jackson 1,x project remains at Codehaus; 2.x projects created at GitHub
- * Existing 6 (!) parts of Jackson 1.x were extracted as:
+ * Existing 6 Jackson 1.x components refactored as 7 Github projects, jars:
   * 3 Core Jackson projects: `jackson-core` [Streaming API](http://wiki.fasterxml.com/JacksonStreamingApi), `jackson-databind` (http://wiki.fasterxml.com/JacksonDataBinding) and `jackson-annotations` (core annotations; used to be bundled with "core", in 1.x)
-  * 4 module projects: [Smile format](https://github.com/FasterXML/jackson-dataformat-smile), [Mr Bean](https://github.com/FasterXML/jackson-module-mrbean), [JAXB Annotations](https://github.com/FasterXML/jackson-module-jaxb-annotations), [JAX-RS JSON Provider](https://github.com/FasterXML/jackson-jaxrs-json-provider)
+  * 4 module projects: [Smile format](https://github.com/FasterXML/jackson-dataformat-smile), [Mr Bean] (https://github.com/FasterXML/jackson-module-mrbean), [JAXB Annotations](https://github.com/FasterXML/jackson-module-jaxb-annotations), [JAX-RS JSON Provider](https://github.com/FasterXML/jackson-jaxrs-json-provider)
+ * Big benefits from forkability, merge/pull of contributions
 1. Change build from Ant to Maven
+ * Simplifies releases significantly; can deploy to Sonatype OSS Maven repository (which syncs to central Maven repo)
 1. Remove ALL methods, types, annotations that were deprecated in 1.9!
 1. Rename/move
- * Rename Java packages, mostly to allow 1.x and 2.0 to co-exist; sometimes to make more intuitive
+ * Rename Java packages, mostly to allow 1.x and 2.0 to co-exist; in some cases to make more intuitive
  * Rename a small number of misnamed classes (for example `DeserializationConfig.Feature` as `DeserializationFeature`)
  * Move couple of classes to clean up package structure (split "too big" packages)
+
+## New feature: full handling of Object Graphs
+
+## Other Jackson 2.0 features
+
+### Support Builder-style objects
+
+### JsonView for deserialization
+
+### Annotation Bundles
+
+### @JsonUnwrapped.prefix, .suffix
+
+### JAX-RS module annotations
+
+### @JsonIgnoreProperties as property annotation
+
+### Improved config for ObjectReader/ObjectWriter
+
+### JsonSeriaizer.isEmpty()
+
+## Jackson 2.0 Data format support
+
+Although Jackson 1.x had introduced some non-JSON backends (notably Smile and XML), one significant area for improvement for 2.0 API was to support even wider range of alternate data formats.
+
+Here is a high-level overview of all data formats that Jackson 2.0 supports, either directly or via extension modules
+
+1. JSON -- the baseline format that Jackson supports out-of-the-box
+1. [Smile](https://github.com/FasterXML/jackson-dataformat-smile) (since 1.6) -- 100% feature parity, compatibility with JSON at Streaming API level
+1. [BSON](https://github.com/michel-kraemer/bson4jackson) (since ~1.7): support for BSON, JSON-like data format used by MongoDB
+ * external project (not under FasterXML), implemented by Michel Kramer (with help from Jackson team)
+1. XML (since 1.8)
+1. CSV (1.9 (preliminary), 2.0 (full)
+1. YAML (since 2.0): uses [SnakeYAML](http://code.google.com/p/snakeyaml/) library for parsing.
+
+
 
