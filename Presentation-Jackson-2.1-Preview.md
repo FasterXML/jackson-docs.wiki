@@ -1,6 +1,6 @@
 # Jackson 2.1
 
-As of writing this presentation (07-Aug-2012), Jackson version 2.1 is nearing its completion.
+As of writing this presentation (08-Aug-2012), Jackson version 2.1 is nearing its completion.
 Although some new features may still be added, the core changes are known by now.
 So let's have a quick look at what goodies Santa will be bringing this August...
 
@@ -11,5 +11,72 @@ So let's have a quick look at what goodies Santa will be bringing this August...
 
 ## Formatting changes: "xxx As JSON Object"
 
+The new `@JsonFormat` annotation is getting much more usage with 2.1: with 2.0, the only real use case was to allow customization of `DateFormat`s on per-property basis (using 'pattern' property).
+
+But 2.1 adds a new group of usage, where 'shape' property is used to choose an alternative serialization 'style', by specifying what kind of JSON value type should be used.
+
+### Enums as Object
+
+As name implies, it will be possible to force serialization of Java `Enum`s as full JSON Objects (instead of index or name). You can also use `@JsonFormat.shape` to choose between name/index use (with `Shape.NUMBER` and `Shape.STRING`), as an alternative. So:
+
+    @JsonFormat(shape=JsonFormat.Shape.OBJECT)
+    static class MyEnum {
+       A, B;
+
+       public String getFoobar() { return name(); }
+    }
+
+    String json = objectMapper.writeValueAsString(MyEnum.A);
+
+could produce something like:
+
+    { "foobar" : "A" } 
+
+NOTE: there is no specific handling for deserialization currently: but you can use `@JsonCreator` on a static method, to handle deserialization
+
+### POJO as Array
+
+Regular POJOs ("beans") are, by default, serialized as JSON Objects. It is also possible to use `@JsonValue` to return an alternative presentation Object (like a `String`), which gets serialized instead of the value itself: this allows alternative output formats, especially for cases where a simple String or `int` might be the most efficient form. This is done for things like `java.util.Date`.
+
+But after writing CSV format module, we started thinking that compactness of CSV is kind of nice. But with CSV, one loses ability to do nested data structures. Wouldn't it be nice to use compact JSON arrays, and use position to infer logical property that value maps to?
+
+So, with that, you could convert POJO such as:
+
+    @JsonPropertyOrder(alphabetic=true)
+    public class Point {
+      public int x, y;
+    }
+
+by adding annotation
+
+    @JsonFormat(shape=JsonFormat.Shape.ARRAY)
+
+and get serialization like:
+
+    [12,35]
+
+instead of
+
+    { "x":12,"y":35}
+
+This is useful for reducing size of resulting JSON, for cases where compactness matters.
+And it also helps with...
+
 ## Performance improvements
+
+POJO-as-array is actually a very interesting optional performance optimization on its own: because it eliminates the need to include property names in JSON (or Smile, or other data formats), it reduces both size of serialization AND processing time needed.
+This means that it is a clear performance win, as well as bandwidth-saver.
+
+Whether you can use this feature obviously depends on who you are interacting with. It is most likely to come in handy for systems where you control both sides of communication. But it could also be an option for JSON-consuming clients; they could perhaps request such behavior.
+
+But there are other small but meaningful improvements that should add up, to make 2.1 the Fastest Jackson Version Ever.
+
+## ObjectReader and ObjectWriter pre-fetch (de)serializers
+
+One small improvement is that when possible, `ObjectReader` and `ObjectWriter` will try to fetch the matching `JsonSerializer` or `JsonDeserializer` that is needed, ahead of time, and keep on using it (as long as configuration does not change).
+
+This means that second reading or writing of a value should be bit faster (due to eliminated lookup). This may not be huge win for all cases, but should help in two main cases:
+
+1. Processing very short/small JSON documents (or, XML/CSV/Smile/BSON)
+1. Heavily multi-threaded cases: some locking may be needed for the root handler lookup (due to caching)
 
