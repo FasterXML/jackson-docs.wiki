@@ -46,6 +46,8 @@ If so, this is now easy: just add
 
 and you will get the stock default handling of that class.
 
+This feature works symmetrically, so you should also be able to deserialize same collections (as with POJOs).
+
 ### POJO as Array
 
 Regular POJOs ("beans") are, by default, serialized as JSON Objects. It is also possible to use `@JsonValue` to return an alternative presentation Object (like a `String`), which gets serialized instead of the value itself: this allows alternative output formats, especially for cases where a simple String or `int` might be the most efficient form. This is done for things like `java.util.Date`.
@@ -70,6 +72,8 @@ and get serialization like:
 instead of
 
     { "x":12,"y":35}
+
+and obviously deserialization works similarly (but styles must match)
 
 This is useful for reducing size of resulting JSON, for cases where compactness matters.
 And it also helps with...
