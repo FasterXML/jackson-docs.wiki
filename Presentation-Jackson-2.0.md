@@ -33,6 +33,11 @@ The rough summary of clean-up changes that started Jackson 2.0 development is:
 
 ## New feature: full handling of Object Graphs
 
+Throughout development of Jackson 1.x, one feature proved too hard to solve: that of automatically serializing and deserializing object graphs that may contain cyclic references.
+One big part of the problem is figuring out what inclusion mechanism to use: since JSON does not have 'natural' mechanism for embedding metadata (XML, for example, makes it somewhat natural to use attributes for metadata, and elements for data), one has to consider carefully details of adding metadata (like Object Id) along with actual data (object properties).
+
+With 2.0, we decided to go back to the drawing board and think of existing features that might help model Object Identity; and realized that the closest applicable 
+
 ## Other Jackson 2.0 features
 
 ### Support Builder-style objects
