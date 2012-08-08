@@ -53,7 +53,53 @@ One possible trade-off is that of only rewriting parts of the process; specifica
 
 ### Non-compatible, easy: Smile binary "JSON"
 
+Another kind of trade-off is to consider [Smile](http://wiki.fasterxml.com/SmileFormat) binary format, which was developed as part of Jackson 1.6.
+
+Smile is a binary format that is 100% compatible with logical JSON Data model; similar to how "binary XML" (like Fast Infoset) is related to standard textual XML. This means that conversion between JSON and Smile can be done efficiently and without loss of information. It also means that the API for working with Smile-encoded data is 100% regular Jackson API: the only difference being that the underlying factory is of type `SmileFactory`, instead of `JsonFactory`. This factory is provided by [Jackson Smile Module](https://github.com/FasterXML/jackson-dataformat-smile)
+
+Converting a service (or client) to use Smile is very easy: just create an `ObjectMapper` that uses `SmileFactory`. But the potential challenge is that such a change is visible to clients; this may or may not be a problem (depending on whether content format can be auto-negotiated, like is done using JAX-RS).
+But it is a visible change either way.
+
+Use of binary format may be problematic more generally, as well; dealing with binary formats is very difficult from Javascript (and this is true for ALL binary formats, including `protobuf` and `thrift`) -- and for Javascript, specifically, it is SLOWER than handling of JSON -- but may also be problematic from languages that do not yet have Smile codec available. Currently Smile support is provided by `libsmile` library written in C (and obviously standard Java implementation).
+Finally, debugging of binary formats is more difficult than that of textual data formats, as some kind of reader will be needed.
+
+Performance improvements from using Smile are similar to using Streaming API (30 - 50% improvement), but an additional bonus is that size of the data will decrease as well; typically by similar amount (30-50%).
+
+Finally, note that as with JSON, you can also choose between Streaming API and databinding when using Smile as the underlying format. Doing this will combine performance benefits.
+
 ### Non-compatible, easy: POJOs as JSON Arrays (Jackson 2.1)
 
+As a very new (to be included in soon-to-be-released Jackson 2.1) option, it will be possible to change actual JSON Structure used for serializing Java Objects.
+For example, consider case of hypothetical `Point` class:
+
+    public class Point {
+      public int x, y;
+    }
+
+which would typically be serialized as:
+
+    {"x":27, "y":15}
+
+However, if one declares it as:
+
+    @JsonFormat(shape=JsonFormat.Shape.ARRAY)
+    @JsonPropertyOrder(alphabetic=true)
+    public class Point {
+      public int x, y;
+    }
+
+we would instead get:
+
+    [27,15]
+
+which can lead to significant compaction of the serialized JSON content; and this translates quite directly to performance.
+
+As with Smile, this change is directly visible to client, and either requires that client uses Jackson, or implements similar functionality. Nonetheless, this format is slightly easier to read (or at least debug) and process with scripting languages.
+
+Since this features is brand new, it has not been extensively performance tested, but the initial results suggest that it can achieve improvements similar to use of `Smile` or hand-written Streaming API based converters. And this feature can be combined with use of `Smile` format as well.
+
 ### Compatible, easy: Afterburner
+
+## Or Do (almost) All of Above!
+
 
