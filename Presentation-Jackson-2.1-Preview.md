@@ -9,7 +9,7 @@ So let's have a quick look at what goodies Santa will be bringing this August...
 * Formatting changes (mostly by using new (2.0) `@JsonFormat` annotation)
 * Performance improvements
 
-## Formatting changes: "xxx As JSON Object"
+## Formatting changes: "xxx As Object/Array"
 
 The new `@JsonFormat` annotation is getting much more usage with 2.1: with 2.0, the only real use case was to allow customization of `DateFormat`s on per-property basis (using 'pattern' property).
 
@@ -38,7 +38,13 @@ NOTE: there is no specific handling for deserialization currently: but you can u
 
 One long-standing issue has been that anything that Jackson recognizes to be of type `java.util.Collection`, it will automatically get elements and serialize them within a JSON Array.
 
-But sometimes developer 
+But sometimes developer just wants the default "POJO serialization" to apply to their `Collection` subtype.
+If so, this is now easy: just add
+
+    @JsonFormat(shape=JsonFormat.Shape.OBJECT)
+    public class MySpecialSnowflakes extends ArrayList<Snowflake>
+
+and you will get the stock default handling of that class.
 
 ### POJO as Array
 
