@@ -34,6 +34,12 @@ could produce something like:
 
 NOTE: there is no specific handling for deserialization currently: but you can use `@JsonCreator` on a static method, to handle deserialization
 
+### Collections as Object
+
+One long-standing issue has been that anything that Jackson recognizes to be of type `java.util.Collection`, it will automatically get elements and serialize them within a JSON Array.
+
+But sometimes developer 
+
 ### POJO as Array
 
 Regular POJOs ("beans") are, by default, serialized as JSON Objects. It is also possible to use `@JsonValue` to return an alternative presentation Object (like a `String`), which gets serialized instead of the value itself: this allows alternative output formats, especially for cases where a simple String or `int` might be the most efficient form. This is done for things like `java.util.Date`.
