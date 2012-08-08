@@ -6,4 +6,4 @@
  * [Jackson 2.0 Overview](Presentation-Jackson-2.0)
  * [Jackson 2.1 Sneak peek](Presentation-Jackson-2.1-Preview)
  * [Turbo-charging Jackson Performance](https://github.com/FasterXML/jackson-docs/wiki/Presentation:-Jackson-Performance)
- * [Jackson 2.0 Modules (overview)](Presentation-Jackson-2.0-Modules)
+ * [Jackson 2.0 Modules (overview)](https://github.com/FasterXML/jackson-docs/wiki/Presentation:-Jackson-2.0-Modules)
