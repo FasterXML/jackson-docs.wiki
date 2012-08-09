@@ -11,7 +11,7 @@ This presentation looks at couple of things you can use that can make a big diff
 There are some basic ground rules to follow to ensure that Jackson processes things optimally. These are things that you should "do anyway", even if you do not have actual performance problems: think of them as an interpretation of the "Boy Scout Rule" ("Always leave the campground cleaner than you found it").
 Note that guidelines are shown in loosely decreasing order of importance.
 
-1. Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory (streaming API)
+1. Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory` (streaming API)
  * To a lesser degree, you may also want to reuse `ObjectReader` and `ObjectWriter` instances -- this is just some icing on the cake, but they are fully thread-safe and reusable
 1. Close things that need to be closed: `JsonParser`, `JsonGenerator`
  * This helps reuse underlying things such as symbol tables, reusable input/output buffers
