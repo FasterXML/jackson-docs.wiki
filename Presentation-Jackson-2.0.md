@@ -184,21 +184,22 @@ With 2.0 version of [JAX-RS JSON Provider](https://github.com/FasterXML/jackson-
 * `@JsonView` (core Jackson annotation) can be used to define JSON View to use for serialization, deserialization
 * `@JSONP` annotation, provided by module, can be used to indicate whether JSONP is used for serialization, and configuring how (method name to use)
 * `@JacksonFeatures` can be used to explicitly enable and/or disable `DeserializationFeature` and `SerializationFeature` setting.
- * Use it like:
-
+* Use it like this:
+<pre><code>
     public class MyResource {
-       // ...
+      // ...
       @JacksonFeatures(deserializationDisable={ DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES })
       @POST // and other JAX-RS annotations
       public void postConfig(ConfigObject ob) {
         // will not throw an exception on encountering unknown properties
       }
     }
-
+</code></pre>
 
 ### @JsonIgnoreProperties as property annotation
 
 In addition to allowing ignoring of specific properties when serializing/deserializing particular class, it is now possibly to add additional properties to be excluded when serializing POJO-valued properties:
+
 
     public class Pojo {
       @JsonIgnoreProperties({"id"})
