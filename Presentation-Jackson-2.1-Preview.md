@@ -8,6 +8,7 @@ So let's have a quick look at what goodies Santa will be bringing this August...
 
 * Formatting changes (mostly by using new (2.0) `@JsonFormat` annotation)
 * Performance improvements
+* Ergonomics (simpler, more intuitive methods)
 * Usual bug fixes, support for extensions
 
 ## Formatting changes: "xxx As Object/Array"
@@ -113,3 +114,28 @@ This means that second reading or writing of a value should be bit faster (due t
 
 1. Processing very short/small JSON documents (or, XML/CSV/Smile/BSON)
 1. Heavily multi-threaded cases: some locking may be needed for the root handler lookup (due to caching)
+
+## Ergonomics: "simpler, more intuitive"
+
+### Format auto-detection for Data-binding
+
+Although format auto-detection has been in Jackson since 1.8 (and supported by most data formats by now), so far it has been necessary to bootstrap things using Streaming API. But not any more.
+
+Here is an easy example of auto-detecting whether piece of content is JSON, Smile or XML; and regardless of choice, data-bind it into a POJO:
+
+    ObjectMapper mapper = new ObjectMapper();
+    XmlMapper xmlMapper = new XmlMapper(); // XML is special: must start with its own mapper
+    ObjectReader reader = mapper
+      .reader(POJO.class) // for reading instances of POJO
+      .withFormatDetection(new JsonFactory(), xmlMapper.getFactory(), new SmileFactory();
+    File f = new File("unknown-data.bin");
+    return reader.readValue(f);
+
+Neat, eh?
+
+So what happens if content is none of types? You get a `JsonProcessingException` indicating this.
+
+
+
+
+
