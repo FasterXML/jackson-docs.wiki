@@ -1,6 +1,6 @@
 # Jackson 2.1
 
-As of writing this presentation (08-Aug-2012), Jackson version 2.1 is nearing its completion.
+As of writing this presentation (August 2012), Jackson version 2.1 is nearing its completion.
 Although some new features may still be added, the core changes are known by now.
 So let's have a quick look at what goodies Santa will be bringing this August...
 
@@ -134,6 +134,18 @@ Here is an easy example of auto-detecting whether piece of content is JSON, Smil
 Neat, eh?
 
 So what happens if content is none of types? You get a `JsonProcessingException` indicating this.
+
+### Delegating serializer, deserializer
+
+Sometimes you need a custom serializer or deserializer, but don't feel like working directly with streaming API (`JsonParser`, `JsonGenerator`). Instead, wouldn't it be nice if you just converted a tricky type into something Jackson already knows how to handle, and it would just handle the rest?
+
+This is what `com.fasterxml.jackson.databind.deser.std.StdDelegatingDeserializer` and `com.fasterxml.jackson.databind.ser.std.StdDelegatingSerializer` do.
+All you have to specify is a `Converter` to convert from Java type you are handling ("target type") to or from "delegate type", type that Jackson knows how to handle.
+Common delegate types include `java.util.Map` and `JsonNode` (when dealing with structured types) as well as basic scalar types like `String`.
+
+Example:
+
+
 
 
 
