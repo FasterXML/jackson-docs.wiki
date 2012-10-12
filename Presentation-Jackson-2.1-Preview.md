@@ -143,9 +143,44 @@ This is what `com.fasterxml.jackson.databind.deser.std.StdDelegatingDeserializer
 All you have to specify is a `Converter` to convert from Java type you are handling ("target type") to or from "delegate type", type that Jackson knows how to handle.
 Common delegate types include `java.util.Map` and `JsonNode` (when dealing with structured types) as well as basic scalar types like `String`.
 
-Example:
+For example, consider we have this POJO class to handle, and are not happy with annotation-based approaches (even mix-in annotations):
 
+    public static class Immutable {
+        protected int x, y;
+        public Immutable(int x0, int y0) {
+            x = x0;
+            y = y0;
+        }
+    }
 
+one new way to deserialize it from JSON would be to use following custom deserializer:
+
+    new StdDelegatingDeserializer<Immutable>(
+       new Converter<JsonNode, Immutable>() {
+                    public Immutable convert(JsonNode value) {
+                        int x = value.path("x").asInt();
+                        int y = value.path("y").asInt();
+                        return new Immutable(x, y);
+                    }
+                }
+       )
+    );
+
+which would basically take in value of type `JsonNode` (delegate type) -- something that Jackson binds out of JSON being read -- and constructs actual value (of target type). Simple enough.
+
+In reverse direction we could use delegating serializer:
+
+    new StdDelegatingSerializer(Immutable.class,
+                new Converter<Immutable, Map<String,Integer>>() {
+                    public Map<String, Integer> convert(Immutable value) {
+                        HashMap<String,Integer> map = new LinkedHashMap<String,Integer>();
+                        map.put("x", value.x());
+                        map.put("y", value.y());
+                        return map;
+                    }
+    })
+
+where we use delegate type of `java.util.Map` for fun.
 
 
 
