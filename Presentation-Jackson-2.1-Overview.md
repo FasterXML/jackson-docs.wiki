@@ -10,6 +10,7 @@ So let's have a quick look at what goodies Santa will be bringing this August...
 * Performance improvements
 * Ergonomics (simpler, more intuitive methods)
 * Usual bug fixes, support for extensions
+* Improvements to extension modules
 
 ## Formatting changes: "xxx As Object/Array"
 
@@ -182,7 +183,65 @@ In reverse direction we could use delegating serializer:
 
 where we use delegate type of `java.util.Map` for fun.
 
+## Improvements to extension modules
 
+Since 2.0, much of innovation has moved from the core components (annotations, streaming, databind) into separate extension modules. Here are some of notable improvements in modules that depend on core 2.1 release.
 
+### XML module: support for "unwrapped" Lists
+
+The most requested feature for Jackson XML module has been the ability to support so-called "unwrapped" Lists. What is meant by this is that given POJO like:
+
+    public class POJO {
+      public List<Point> points;
+    }
+    public class Point {
+       int x, y;
+    }
+
+where are two ways to represent `List` "points"; either as "wrapped" (which Jackson 2.0 did), where there is element for List property, as well as for each value in the List (by default with same name; but wrapper name can differ from value element name)
+
+    <POJO> <!-- wrapped notation -->
+      <points>
+         <points><x>1</x></y>2</y></points>
+         <points><x>1</x></y>2</y></points>
+      </points>
+    </POJO>
+
+or as "unwrapped", in which there is no XML element matching the List property; instead, only values have their elements:
+
+    <POJO> <!-- unwrapped notation -->
+      <points><x>1</x></y>2</y></points>
+      <points><x>1</x></y>2</y></points>
+    </POJO>
+
+Jackson 2.1 will still default to "wrapped" notation; but you have couple of ways to change that:
+
+1. Change global default (see below)
+2. Use JAXB annotations (which default to "unwrapped") introspector
+3. Use Jackson annotation
+
+Global option works like this:
+
+    JacksonXmlModule module = new JacksonXmlModule();
+    // to default to using "unwrapped" Lists:
+    module.setDefaultUseWrapper(false);
+    XmlMapper xmlMapper = new XmlMapper(module);
+
+meaning that you configure module that contains XML features, and use that to construct `XmlMapper` instance.
+
+Jackson annotation to use would look like:
+
+    public class POJO {
+      @JacksonXmlElementWrapper(useWrapping=false)
+      public List<Point> points;
+    }
+    // if you did want wrapping, you would instead use something like:
+    @JacksonXmlElementWrapper("wrapperName")
+
+Aside from this feature here are other improvements:
+
+ * JAXB annotation `@XmlIDREF` works more like it does with JAXB provider: that is, it always outputs id value, not POJO serialization, regardless of whether reference predates serialization of the Object.
+ * Ignore attributes of elements for `List` objects
+ * `JacksonXmlModule.setXMLTextElementName()` to allow matching XML text values into named properties (JAXB, for example, defaults to using "value" -- now Jackson can emulate JAXB here as well)
 
 
