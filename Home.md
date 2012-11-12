@@ -4,4 +4,4 @@ See [The wiki 'pages' page](https://github.com/FasterXML/jackson-docs/wiki/_page
 
 * [Presentations](https://github.com/FasterXML/jackson-docs/wiki/Presentations)
 * [Using Jackson with Maven](https://github.com/FasterXML/jackson-docs/wiki/Using-Jackson2-with-Maven)
-* [Where's the Javadoc](https://github.com/FasterXML/jackson-docs/wiki/Finding-Javadoc)
+* [Where's the Javadoc?](https://github.com/FasterXML/jackson-docs/wiki/Finding-Javadoc)
