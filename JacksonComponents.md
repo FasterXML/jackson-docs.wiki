@@ -20,6 +20,17 @@ What is considered "Core Functionality" of Jackson consists of 3 components:
 These components are special in that they have no external dependencies (i.e. only rely on JDK 5, as of version 2.1).
 Annotation and streaming package do not rely on anything else; `databind` depends on `annotations` and builds on `core` streaming (serializers and deserializers are built using Streaming API).
 
+## Jackson Datatype modules
+
+One benefit of modular architecture is that it is possible to offer support for datatypes of wide variety of third-party libraries.
+Following modules can be used to add specific support for datatypes that otherwise would require custom handlers and/or annotations to work properly
+
+* [Guava](/FasterXML/jackson-datatype-guava)
+* [Hibernate](/FasterXML/jackson-datatype-hibernate)
+* [High-Performance Primitive Collections (HPPC)](/FasterXML/jackson-datatype-hppc)
+* [Joda](/FasterXML/jackson-datatype-joda)
+* [org.json](/FasterXML/jackson-datatype-json-org) (JSON tree model from "org.json"'s reference implementation)
+
 ## Jackson Dataformat modules
 
 Although support for JSON data format is included in the core Streaming module (due to historical reasons -- it was the only data format supported until Jackson 1.6), support for all other formats is implemented as modules.
@@ -31,8 +42,6 @@ Although support for JSON data format is included in the core Streaming module (
 * [Smile](/FasterXML/jackson-dataformat-smile) ("binary JSON")
 * [XML](/FasterXML/jackson-dataformat-xml)
 * [YAML](/FasterXML/jackson-dataformat-yaml)
-
-## Jackson Datatype modules
 
 ## Jackson JAX-RS providers
 
