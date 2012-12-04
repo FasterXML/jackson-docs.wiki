@@ -45,7 +45,16 @@ Although support for JSON data format is included in the core Streaming module (
 
 ## Jackson JAX-RS providers
 
+* [JAX-RS providers project](/FasterXML/jackson-jaxrs-providers) provides pluggable JAX-RS providers (implementations of `MessageBodyReader` and `MessageBodyWriter`) for following data formats:
+ * JSON
+ * Smile
+ * XML
+
+and more can be added, based on dataformat modules available; these have been added based on feature requests.
+
 ## Other Jackson extension modules by FasterXML
+
+In addition to categorized extension components, there are other extension modules that FasterXML provides.
 
 * [Afterburner](/FasterXML/jackson-module-afterburner) -- 30-40% speedup for data-binding, using bytecode generation, other advanced optimizations
 * [JAXB Annotations](/FasterXML/jackson-module-jaxb-annotations) -- Make Jackson use JAXB annotations as a configuration source
@@ -54,4 +63,3 @@ Although support for JSON data format is included in the core Streaming module (
 * [Scala](/FasterXML/jackson-module-scala) -- Support for Scala datatypes
 
 ## External Jackson modules, extensions, projects
-
