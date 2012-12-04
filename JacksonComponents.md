@@ -27,11 +27,11 @@ All modules depend on at least `jackson-core` (either directly or via `jackson-d
 One benefit of modular architecture is that it is possible to offer support for datatypes of wide variety of third-party libraries.
 Following modules can be used to add specific support for datatypes that otherwise would require custom handlers and/or annotations to work properly
 
-* [Guava](/FasterXML/jackson-datatype-guava)
-* [Hibernate](/FasterXML/jackson-module-hibernate)
-* [High-Performance Primitive Collections (HPPC)](/FasterXML/jackson-datatype-hppc)
-* [Joda](/FasterXML/jackson-datatype-joda)
-* [org.json](/FasterXML/jackson-datatype-json-org) (JSON tree model from "org.json"'s reference implementation)
+* [Guava](/FasterXML/jackson-datatype-guava) for [Guava](http://code.google.com/p/guava-libraries/) container types
+* [Hibernate](/FasterXML/jackson-module-hibernate) for [Hibernate](http://www.hibernate.org/) details such as lazy-loaded collections
+* [High-Performance Primitive Collections](/FasterXML/jackson-datatype-hppc) for [HPPC](http://labs.carrotsearch.com/hppc.html)
+* [Joda](/FasterXML/jackson-datatype-joda) for [Joda date time](http://joda-time.sourceforge.net/) data types
+* [org.json](/FasterXML/jackson-datatype-json-org) for JSON tree model from "org.json"'s [reference implementation](http://json.org/java/)
 
 ## Jackson Dataformat modules
 
