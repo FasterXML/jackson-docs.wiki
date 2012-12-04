@@ -26,7 +26,7 @@ One benefit of modular architecture is that it is possible to offer support for 
 Following modules can be used to add specific support for datatypes that otherwise would require custom handlers and/or annotations to work properly
 
 * [Guava](/FasterXML/jackson-datatype-guava)
-* [Hibernate](/FasterXML/jackson-datatype-hibernate)
+* [Hibernate](/FasterXML/jackson-module-hibernate)
 * [High-Performance Primitive Collections (HPPC)](/FasterXML/jackson-datatype-hppc)
 * [Joda](/FasterXML/jackson-datatype-joda)
 * [org.json](/FasterXML/jackson-datatype-json-org) (JSON tree model from "org.json"'s reference implementation)
@@ -47,4 +47,11 @@ Although support for JSON data format is included in the core Streaming module (
 
 ## Other Jackson extension modules by FasterXML
 
+* [Afterburner](/FasterXML/jackson-module-afterburner) -- 30-40% speedup for data-binding, using bytecode generation, other advanced optimizations
+* [JAXB Annotations](/FasterXML/jackson-module-jaxb-annotations) -- Make Jackson use JAXB annotations as a configuration source
+* [JSON Schema generator](/FasterXML/jackson-module-jsonSchema) -- module that can be used for generating JSON Schemas from POJOs
+* [MrBean](/FasterXML/jackson-module-mrbean) -- dynamic generation of interface and abstract class implementations
+* [Scala](/FasterXML/jackson-module-scala) -- Support for Scala datatypes
+
 ## External Jackson modules, extensions, projects
+
