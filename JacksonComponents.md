@@ -7,9 +7,9 @@ This page tries to keep up with development of various components, giving a sing
 
 What is considered "Core Functionality" of Jackson consists of 3 components:
 
-* [Jackson Annotations](https://github.com/FasterXML/jackson-annotations) ([Issues](/FasterXML/jackson-annotations/issues)): annotations used for configuring aspects of databinding functionality
-* [Jackson Core](https://github.com/FasterXML/jackson-core) ([Issues](/FasterXML/jackson-core/issues)): low-level Streaming API, implementation for JSON format
-* [Jackson Databind](https://github.com/FasterXML/jackson-databind) ([Issues](/FasterXML/jackson-databind/issues)): data binding (data to/from POJOs) API, default implementations, Jackson Tree Model (`JsonNode`) implementation
+* [Jackson Annotations](https://github.com/FasterXML/jackson-annotations) ([issue tracker](/FasterXML/jackson-annotations/issues)): annotations used for configuring aspects of databinding functionality
+* [Jackson Core](https://github.com/FasterXML/jackson-core) ([issue tracker](/FasterXML/jackson-core/issues)): low-level Streaming API, implementation for JSON format
+* [Jackson Databind](https://github.com/FasterXML/jackson-databind) ([issue tracker](/FasterXML/jackson-databind/issues)): data binding (data to/from POJOs) API, default implementations, Jackson Tree Model (`JsonNode`) implementation
 
 These components are special in that they have no external dependencies (i.e. only rely on JDK 5, as of version 2.1).
 Annotation and streaming package do not rely on anything else; `databind` depends on `annotations` and builds on `core` streaming (serializers and deserializers are built using Streaming API).
