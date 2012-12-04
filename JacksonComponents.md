@@ -7,12 +7,12 @@ This page tries to keep up with development of various components, giving a sing
 
 What is considered "Core Functionality" of Jackson consists of 3 components:
 
-* [Jackson Annotations](https://github.com/FasterXML/jackson-annotations) [docs](/FasterXML/jackson-annotations/wiki)/[jars](/FasterXML/jackson-annotations/wiki)/[issues](/FasterXML/jackson-annotations/issues)
+* [Jackson Annotations](https://github.com/FasterXML/jackson-annotations) -- ([docs](/FasterXML/jackson-annotations/wiki)/[jars](/FasterXML/jackson-annotations/wiki)/[issues](/FasterXML/jackson-annotations/issues))
  * Annotations used for configuring aspects of databinding functionality
-* [Jackson Core](https://github.com/FasterXML/jackson-core)  [docs](/FasterXML/jackson-core/wiki/Documentation)/[jars](/FasterXML/jackson-core/wiki/Downloads)/[issues](/FasterXML/jackson-core/issues))
+* [Jackson Core](https://github.com/FasterXML/jackson-core) -- ([docs](/FasterXML/jackson-core/wiki/Documentation)/[jars](/FasterXML/jackson-core/wiki/Downloads)/[issues](/FasterXML/jackson-core/issues))
  * Low-level Streaming API
  * implementation of Streaming API for JSON format
-* [Jackson Databind](https://github.com/FasterXML/jackson-databind) ([issue tracker](/FasterXML/jackson-databind/issues))
+* [Jackson Databind](https://github.com/FasterXML/jackson-databind) ([docs](https://github.com/FasterXML/jackson-databind/wiki/Documentation)/[jars](https://github.com/FasterXML/jackson-databind/wiki/Downloads)/[issues](/FasterXML/jackson-databind/issues))
  * Data binding (data to/from POJOs) API
  * Default handler implementations for JDK types (serializers, deserializers), polymorphic type handling, object id handlers (and so on).
  * Standard Tree Model (`JsonNode`) implementation
