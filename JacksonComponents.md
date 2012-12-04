@@ -5,7 +5,7 @@ This page tries to keep up with development of various components, giving a sing
 
 ## Jackson Core components
 
-What is considered "Core Functionality" of Jackson consists of 3 components:
+Core Functionality" of Jackson is split into 3 artifacts/components:
 
 * [Jackson Annotations](https://github.com/FasterXML/jackson-annotations) -- ([docs](/FasterXML/jackson-annotations/wiki)/[jars](/FasterXML/jackson-annotations/wiki)/[issues](/FasterXML/jackson-annotations/issues))
  * Annotations used for configuring aspects of databinding functionality
@@ -19,6 +19,8 @@ What is considered "Core Functionality" of Jackson consists of 3 components:
 
 These components are special in that they have no external dependencies (i.e. only rely on JDK 5, as of version 2.1).
 Annotation and streaming package do not rely on anything else; `databind` depends on `annotations` and builds on `core` streaming (serializers and deserializers are built using Streaming API).
+
+All modules depend on at least `jackson-core` (either directly or via `jackson-databind`), but many depend on all three.
 
 ## Jackson Datatype modules
 
@@ -42,6 +44,18 @@ Although support for JSON data format is included in the core Streaming module (
 * [Smile](/FasterXML/jackson-dataformat-smile) ("binary JSON")
 * [XML](/FasterXML/jackson-dataformat-xml)
 * [YAML](/FasterXML/jackson-dataformat-yaml)
+
+Technically format module implementations differ in couple of aspects. Most important distinction is whether data format can be supported purely at Streaming API level (parser, generator) or not. In latter case additional overrides are needed at data-binding level; and usually involve bigger changes and potential limitations on certain databinding features.
+
+Currently following data formats require additional databinding (`ObjectMapper`) overrides:
+
+* XML: due to significant impedance between JSON and XML, additional overrides of standard databinding components is needed; and use of "raw" Streaming API is discouraged outside of direct use from custom serializers and deserializers.
+
+and other modules that allow optional use of databinding:
+
+* Avro: databinding API needed when generating Avro Schemas from POJOs
+* CSV: databinding API needed if constructing column-binding ("CSV schema") from POJOs
+* YAML: databinding components needed to use YAML native type and object id functionality (advanced functionality)
 
 ## Jackson JAX-RS providers
 
