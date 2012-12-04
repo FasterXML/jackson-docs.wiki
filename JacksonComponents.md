@@ -22,6 +22,16 @@ Annotation and streaming package do not rely on anything else; `databind` depend
 
 ## Jackson Dataformat modules
 
+Although support for JSON data format is included in the core Streaming module (due to historical reasons -- it was the only data format supported until Jackson 1.6), support for all other formats is implemented as modules.
+
+* [Avro](/FasterXML/jackson-dataformat-avro)
+* [BSON](/michel-kraemer/bson4jackson)
+ * note: not maintained by FasterXML, external project
+* [CSV](/FasterXML/jackson-dataformat-csv)
+* [Smile](/FasterXML/jackson-dataformat-smile) ("binary JSON")
+* [XML](/FasterXML/jackson-dataformat-xml)
+* [YAML](/FasterXML/jackson-dataformat-yaml)
+
 ## Jackson Datatype modules
 
 ## Jackson JAX-RS providers
