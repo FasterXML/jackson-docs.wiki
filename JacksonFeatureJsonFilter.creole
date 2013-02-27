@@ -2,7 +2,7 @@
 
 (see Jira entry [[JACKSON-312 | http://jira.codehaus.org/browse/JACKSON-312]] for details)
 
-In addition to existing serialization-side filtering functionality (like [[JSON Views | JacksonJsonViews]]), [[JacksonRelease17 | JacksonRelease17]] adds a new flexible, powerful and efficient mechanism for doing dynamic filtering on per-call basis.
+In addition to existing serialization-side filtering functionality (like [[JSON Views | JacksonJsonViews]]), [[Jackson 1.7 | JacksonRelease17]] adds a new flexible, powerful and efficient mechanism for doing dynamic filtering on per-call basis.
 
 The basic idea is that it is possible to annotate classes with type filter ids using {{{@JsonFilter}}} annotation, and then define mapping from ids to filter instances; mappings can be defined on per-call basis using ObjectWriter.{{{withFilters()}}} method.
 
