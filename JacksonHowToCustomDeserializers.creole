@@ -1,6 +1,6 @@
 == Jackson How-To: Custom Deserializers ==
 
-Writing custom deserializes is easy: you just need to extend {{{JsonDeserializer}}} abstract class. It operates on [[JacksonStreamingApi | Streaming API]]: reads JSON tokens, and produces a single Java object (of declared type).
+Writing custom deserializers is easy: you just need to extend {{{JsonDeserializer}}} abstract class. It operates on [[Streaming API | ]]: reads JSON tokens, and produces a single Java object (of declared type).
 
 Instead of directly starting with {{{JsonDeserializer}}}, it is common to sub-class {{{org.codehaus.jackson.map.deser.StdDeserializer}}}, which has commonly needed functionality that can simplify writing of custom deserializers.
 
@@ -10,15 +10,15 @@ Here are other things you need to be aware of.
 
 ==== With Jackson 1.7 and above ====
 
-[[JacksonRelease17 | Jackson 1.7]] added ability to register serializers and deserializes via [[JacksonFeatureModules | Module interface]].
+[[Jackson 1.7|JacksonRelease17]] added ability to register serializers and deserializes via [[Module interface|JacksonFeatureModules]].
 
 The simplest way is to extend SimpleModule, add deserializer(s), and register module with ObjectMapper:
 
-{{{#!java
-        ObjectMapper mapper = new ObjectMapper();
-        SimpleModule testModule = new SimpleModule("MyModule", new Version(1, 0, 0, null))
-            .addDeserializer(MyType.class, new MyTypeDeserializer());
-        mapper.registerModule(testModule);
+{{{
+  ObjectMapper mapper = new ObjectMapper();
+  SimpleModule testModule = new SimpleModule("MyModule", new Version(1, 0, 0, null))
+    .addDeserializer(MyType.class, new MyTypeDeserializer());
+  mapper.registerModule(testModule);
 }}}
 
 For more advanced handling of deserializers to types they handle, you may need to implement Module interface directly; this will give more control over exact matching logic. This may be necessary when dealing with generic types.
@@ -51,5 +51,3 @@ Basic rules for deserializers is that deserializer:
  * must NOT process any token beyond value being deserialized (no more, or no less)
  * Need NOT worry about polymorphic type information: this is handled by {{{type deserializers}}}, which call actual deserializers.
 
-----
-CategoryJackson
