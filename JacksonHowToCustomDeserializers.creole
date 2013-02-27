@@ -1,6 +1,6 @@
 == Jackson How-To: Custom Deserializers ==
 
-Writing custom deserializers is easy: you just need to extend {{{JsonDeserializer}}} abstract class. It operates on [[Streaming API | ]]: reads JSON tokens, and produces a single Java object (of declared type).
+Writing custom deserializers is easy: you just need to extend {{{JsonDeserializer}}} abstract class. It operates on [[Streaming API | JacksonStreamingApi ]]: reads JSON tokens, and produces a single Java object (of declared type).
 
 Instead of directly starting with {{{JsonDeserializer}}}, it is common to sub-class {{{org.codehaus.jackson.map.deser.StdDeserializer}}}, which has commonly needed functionality that can simplify writing of custom deserializers.
 
@@ -50,4 +50,3 @@ Basic rules for deserializers is that deserializer:
  * needs to process all tokens related to the value; this includes closing END_ARRAY for JSON Arrays and END_OBJECT for JSON objects.
  * must NOT process any token beyond value being deserialized (no more, or no less)
  * Need NOT worry about polymorphic type information: this is handled by {{{type deserializers}}}, which call actual deserializers.
-
