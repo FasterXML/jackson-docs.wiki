@@ -74,8 +74,7 @@ public class CustomSerializationView
            super(w);
        }
 
-       public void serializeAsField(Object bean, JsonGenerator jgen,
-SerializerProvider prov)
+       public void serializeAsField(Object bean, JsonGenerator jgen, SerializerProvider prov)
            throws Exception
        {
          BzStdSerializerProvider myprov = (BzStdSerializerProvider)prov;
@@ -84,8 +83,7 @@ SerializerProvider prov)
            super.serializeAsField(bean, jgen, prov);
          } else if (filter.containsKey(this._name)) {
            Object subfilter = filter.get(this._name);
-           myprov.pushFilter(HashMap.class.isAssignableFrom(subfilter.getClass())
-? (HashMap)subfilter : null);
+           myprov.pushFilter(HashMap.class.isAssignableFrom(subfilter.getClass()) ? (HashMap)subfilter : null);
            super.serializeAsField(bean, jgen, prov);
            myprov.popFilter();
          }
@@ -97,15 +95,12 @@ SerializerProvider prov)
                // (CSF extends BeanSerializerFactory)
    {
        @Override
-       protected BeanSerializer processViews(SerializationConfig
-config, BasicBeanDescription beanDesc,
-                                             BeanSerializer ser,
-List<BeanPropertyWriter> props)
+       protected BeanSerializer processViews(SerializationConfig config, BasicBeanDescription beanDesc,
+                                             BeanSerializer ser, List<BeanPropertyWriter> props)
        {
            ser = super.processViews(config, beanDesc, ser, props);
 
-           BeanPropertyWriter[] writers = props.toArray(new
-BeanPropertyWriter[props.size()]);
+           BeanPropertyWriter[] writers = props.toArray(new BeanPropertyWriter[props.size()]);
            for (int i = 0; i < writers.length; ++i) {
              writers[i] = new FilteredWriter (writers[i]);
            }
@@ -125,18 +120,15 @@ BeanPropertyWriter[props.size()]);
        super();
        _filter = filter;
      }
-     protected BzStdSerializerProvider(SerializationConfig config,
-StdSerializerProvider src, SerializerFactory f) {
+     protected BzStdSerializerProvider(SerializationConfig config, StdSerializerProvider src, SerializerFactory f) {
        super (config, src, f);
      }
-     protected BzStdSerializerProvider(SerializationConfig config,
-StdSerializerProvider src, SerializerFactory f, HashMap filter) {
+     protected BzStdSerializerProvider(SerializationConfig config, StdSerializerProvider src, SerializerFactory f, HashMap filter) {
        super (config, src, f);
        _filter = filter;
      }
 
-     protected StdSerializerProvider
-createInstance(SerializationConfig config, SerializerFactory jsf)
+     protected StdSerializerProvider createInstance(SerializationConfig config, SerializerFactory jsf)
      {
          return new BzStdSerializerProvider (config, this, jsf, _filter);
      }
@@ -161,19 +153,16 @@ createInstance(SerializationConfig config, SerializerFactory jsf)
      bean.sibling = new ViewBean("sibling", "lala", "boooo");
 
      // create filtering Map
-     String  filter = "{\"name\":0,\"value\":0,
-\"sibling\":{\"name\":0}, \"child\":{\"id\":0,\"address\":0}}";
+     String  filter = "{\"name\":0,\"value\":0, \"sibling\":{\"name\":0}, \"child\":{\"id\":0,\"address\":0}}";
      ObjectMapper filterMapper = new ObjectMapper();
      HashMap filterMap = filterMapper.readValue(filter, HashMap.class);
 
      // custom mapper
-     ObjectMapper mapper = new ObjectMapper(null, new
-BzStdSerializerProvider(filterMap), null);
+     ObjectMapper mapper = new ObjectMapper(null, new BzStdSerializerProvider(filterMap), null);
      mapper.setSerializerFactory(new CustomBeanFactory());
 
      // First, without enabling view handling:
-     System.out.println("With default serializer:
-"+mapper.writeValueAsString(bean));
+     System.out.println("With default serializer:"+mapper.writeValueAsString(bean));
 
      String json = mapper.viewWriter(String.class).writeValueAsString(bean);
      System.out.println("With custom serializer: "+json);
