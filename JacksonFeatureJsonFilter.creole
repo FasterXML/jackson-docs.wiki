@@ -1,8 +1,8 @@
 == Feature: JSON Filter  ==
 
-(see Jira entry [[http://jira.codehaus.org/browse/JACKSON-312 | JACKSON-312]] for details)
+(see Jira entry [[JACKSON-312 | http://jira.codehaus.org/browse/JACKSON-312]] for details)
 
-In addition to existing serialization-side filtering functionality (like [[JSON Views | JacksonFeatureJsonViews]]), [[JacksonRelease17 | Jackson 1.7]] adds a new flexible, powerful and efficient mechanism for doing dynamic filtering on per-call basis.
+In addition to existing serialization-side filtering functionality (like [[JSON Views | JacksonJsonViews]]), [[JacksonRelease17 | JacksonRelease17]] adds a new flexible, powerful and efficient mechanism for doing dynamic filtering on per-call basis.
 
 The basic idea is that it is possible to annotate classes with type filter ids using {{{@JsonFilter}}} annotation, and then define mapping from ids to filter instances; mappings can be defined on per-call basis using ObjectWriter.{{{withFilters()}}} method.
 
@@ -76,7 +76,7 @@ Second part that is needed, then, is mapping of id to actual filter. This can be
 
 Following links might help:
 
- * [[http://www.cowtowncoder.com/blog/archives/2011/09/entry_461.html | Advanced filtering with Json Filter]]
+ * [[Advanced filtering with Json Filter | http://www.cowtowncoder.com/blog/archives/2011/09/entry_461.html]]
 
 
 ----
