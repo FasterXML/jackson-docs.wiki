@@ -36,7 +36,7 @@ To be able to use custom deserializers, you first need to either create your own
   sf.addSpecificMapping(MyBean.class, new MyBeanDeserializer());
 }}}
 
-which would allow serialization of properties that have declared type of {{{MyBean}}} (or, when using [[JacksonPolymorphicDeserialization | polymorphic type information]], properties that had actual type of {{{MyBean}}}, as indicated by embedded type information)
+which would allow serialization of properties that have declared type of {{{MyBean}}} (or, when using [[polymorphic type information|JacksonPolymorphicDeserialization]], properties that had actual type of {{{MyBean}}}, as indicated by embedded type information)
 
 === Writing custom deserializers ===
 
