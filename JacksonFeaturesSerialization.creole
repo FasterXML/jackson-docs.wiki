@@ -54,7 +54,7 @@ Additionally there are deprecated legacy features that still work but will remov
  * WRITE_NULL_PROPERTIES(default: true) (NOTE: deprecated as of [[1.1|JacksonRelease11]])
  ** Controls where values of properties that have null as value are written out or not.
  ** Does NOT work for {{{Map}}}s; see {{{WRITE_NULL_MAP_VALUES}}}.
- ** **DEPRECATED**: Use {{{SerializationConfig#withSerializationInclusion()}}} instead
+ ** In Jackson 2.x, use: {{{ObjetMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL)}}}
 
 === See Also ===
 
