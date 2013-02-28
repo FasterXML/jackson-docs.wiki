@@ -5,8 +5,8 @@
 There are two general mechanisms for enabling fully customized serialization:
 
  * Make value class (to be serialized) implement interface {{{org.codehaus.jackson.map.JsonSerializableWithType}}}: this is similar to implementing {{{java.lang.Serializable}}} in that a method (serialize()) of value class is called to handle serialization.
-  * NOTE: prior to [[Jackson 1.5|JacksonRelease15]], recommended interface was {{{org.codehaus.jackson.map.JsonSerializable}}}; but this is now deprecated since it did not support handling of possible additional type information (see [[JacksonPolymorphicDeserialization]] for details).
-  * If choosing to use this method, consider starting with a partial implementation such as {{{org.codehaus.jackson.map.ser.SerializerBase}}} (for any type} or {{{org.codehaus.jackson.map.ser.ScalarSerializerBase}}} (for serializers that output JSON Strings, Booleans or Number, aka scalar types)
+ ** NOTE: prior to [[Jackson 1.5|JacksonRelease15]], recommended interface was {{{org.codehaus.jackson.map.JsonSerializable}}}; but this is now deprecated since it did not support handling of possible additional type information (see [[JacksonPolymorphicDeserialization]] for details).
+ ** If choosing to use this method, consider starting with a partial implementation such as {{{org.codehaus.jackson.map.ser.SerializerBase}}} (for any type} or {{{org.codehaus.jackson.map.ser.ScalarSerializerBase}}} (for serializers that output JSON Strings, Booleans or Number, aka scalar types)
  * Implement {{{org.codehaus.jackson.map.JsonSerializer}}} to create an external serializer that can be registered to handle values of certain types (or more specifically values of certain properties)
 
 First method is simpler in that no registration is needed: when values of types that implement {{{JsonSerializable}}} are encountered, {{{serialize()}}} method is called to serialize the instance.
