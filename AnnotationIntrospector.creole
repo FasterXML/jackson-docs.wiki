@@ -17,16 +17,16 @@ In addition to using individual introspectors it is also possible (and common) t
 Introspectors are not directly used, but they may need to be instantiated and registered with ObjectMapper and related objects.
 For example, if you want to use both Jackson and JAXB annotations, you can this by:
 
-{{{#!java
-  ObjectMapper mapper = new ObjectMapper();
-  AnnotationIntrospector intr = new AnnotationIntrospector.Pair(
-    new JaxbAnnotationIntrospector(),
-    new JacksonAnnotationIntrospector()
-  );
-  // usually we use same introspector(s) for both serialization and deserialization:
-  mapper.getDeserializationConfig().setAnnotationIntrospector(intr);
-  mapper.getSerializationConfig().setAnnotationIntrospector(intr);
-}}}
+```java
+ObjectMapper mapper = new ObjectMapper();
+AnnotationIntrospector intr = new AnnotationIntrospector.Pair(
+  new JaxbAnnotationIntrospector(),
+  new JacksonAnnotationIntrospector()
+);
+// usually we use same introspector(s) for both serialization and deserialization:
+mapper.getDeserializationConfig().setAnnotationIntrospector(intr);
+mapper.getSerializationConfig().setAnnotationIntrospector(intr);
+```
 
 A more advanced way to use Annotation introspector is to define custom introspector that does not necessarily read any annotations, but allows configuration overrides using methods defined.
 This can be used, for example, to do dynamic renaming of property names (change camel-casing to title casing); or to implement alternative property introspection strategies.
