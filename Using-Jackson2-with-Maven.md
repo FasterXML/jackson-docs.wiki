@@ -3,7 +3,7 @@ can make it hard to find them in [search.maven.org](http://search.maven.org). Th
 Maven dependency declarations for the most common components, with some comments. In all cases here,
 `${jackson-2-version}` is presumed to be a property set to the version you want to use.
 
-     <!-- the core; this includes 'mapping' -->
+     <!-- the core, which includes Streaming API, shared low-level abstractions (but NOT data-binding) -->
      <dependency>
        <groupId>com.fasterxml.jackson.core</groupId>
        <artifactId>jackson-core</artifactId>
@@ -17,13 +17,15 @@ Maven dependency declarations for the most common components, with some comments
        <artifactId>jackson-annotations</artifactId>
        <version>${jackson-2-version}</version>
     </dependency>
-    <!-- databinding; JsonNode and related classes are here -->
+
+    <!-- databinding; ObjectMapper, JsonNode and related classes are here -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson-2-version}</version>
     </dependency>
-    <!-- smile. Other artifacts in this group do other formats. -->
+
+    <!-- smile (binary JSON). Other artifacts in this group do other formats. -->
     <dependency>
       <groupId>com.fasterxml.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-smile</artifactId>
@@ -35,7 +37,7 @@ Maven dependency declarations for the most common components, with some comments
        <artifactId>jackson-jaxrs-json-provider</artifactId>
        <version>${jackson-2-version}</version>
     </dependency>
-    <!-- JAX-B annotations -->
+    <!-- Support for JAX-B annotations as additional configuration -->
     <dependency>
       <groupId>com.fasterxml.jackson.module</groupId>
       <artifactId>jackson-module-jaxb-annotations</artifactId>
