@@ -6,8 +6,11 @@ The javadoc for each project is published via its gh-pages branch. So, to find t
 
 Substitute in the name of the particular project you are looking for.
 
-Or you can access Javadocs via individual project repositories as well; they typically have links to Javadocs as well
+Or you can access Javadocs via individual project repositories as well; they typically have links to Javadocs as well:
+
+ * Core:
+    * [Annotations)](../../../jackson-annotations/wiki)
+    * [Core (streaming API)](../../../jackson-core/wiki)
+    * [Databind](../../../jackson-databind/wiki/Documentation)
 
 Sadly, the SEO situation for Jackson javadoc is not very good; random google searches tend to find versions of Jackson at, well, random.
-
- 
