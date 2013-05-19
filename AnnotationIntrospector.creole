@@ -1,5 +1,10 @@
 == Jackson Glossary: AnnotationIntrospector ==
 
+In 2.x:
+ * Package: {{{com.fasterxml.jackson.databind.introspect}}}
+ * Jar: {{{jackson-databind}}}
+
+In 1.x:
  * Package: {{{org.codehaus.jackson.map}}}
  * Jar: {{{jackson-mapper}}}
 
@@ -15,7 +20,10 @@ In addition to using individual introspectors it is also possible (and common) t
 === Usage ===
 
 Introspectors are not directly used, but they may need to be instantiated and registered with ObjectMapper and related objects.
-For example, if you want to use both Jackson and JAXB annotations, you can this by:
+
+In 2.x, you can use an AnnotationIntrospector via a custom Module.
+
+In 1.x, if you want to use both Jackson and JAXB annotations, you can this by:
 
 ```java
 ObjectMapper mapper = new ObjectMapper();
