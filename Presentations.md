@@ -16,7 +16,9 @@ Tech talk at AirBNB (08-May-2013):
  * [Jackson 2.0 Modules (overview)](https://github.com/FasterXML/jackson-docs/wiki/Presentation:-Jackson-2.0-Modules)
  * [Jackson 2.1 (overview)](Presentation-Jackson-2.1-Overview) -- NOTE: slightly updated after 2.1 release
 
-## Presentations by Cool Folks outside of Jackson Team
+## Presentations by members of Jackson user/dev community
+
+### 2012
 
 From Jackson User's California meetup (08-Aug-2012), at Wordnik
 
