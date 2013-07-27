@@ -13,6 +13,6 @@ Or you can access Javadocs via individual project repositories as well; they typ
 
 ### Core
 
- * [Annotations)](../../jackson-annotations/wiki)
+ * [Annotations](../../jackson-annotations/wiki)
  * [Core (streaming API)](../../jackson-core/wiki)
  * [Databind](../../jackson-databind/wiki/Documentation)
