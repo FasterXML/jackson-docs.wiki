@@ -98,8 +98,8 @@ Jackson 2.1 extends API to allow incremental reading and writing of binary conte
 
 New methods are:
 
-* `JsonReader.readBinaryValue(OutputStream)`
-* `JsonWriter.writeBinary(InputStream, int expectedLength)`
+* `JsonParser.readBinaryValue(OutputStream)`
+* `JsonGenerator.writeBinary(InputStream, int expectedLength)`
 
 It may at first seem odd to see `InputStream` and `OutputStream` there: but these turn out to work reasonably well for passing chunks of data back and forth, and without requiring new abstractions.
 
