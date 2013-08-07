@@ -1,6 +1,6 @@
 == Jackson Core (Data-Binding) Annotations ==
 
-Here is a brief outline of Jackson annotations that exist as of version [[JacksonRelease15 | 1.5]].
+Here is a brief outline of Jackson annotations that exist as of version 2.2.
 
 === Annotation class: general ===
 
