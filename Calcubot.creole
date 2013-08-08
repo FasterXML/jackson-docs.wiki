@@ -1,3 +1,0 @@
-To demonstrate the use of Jackson with the [[http://apiwiki.twitter.com/|Twitter API]], there's a toy Twitter bot that performs arithmetic calculations hosted on the Twitter handle [[http://twitter.com/calcubot|@calcubot]].  The source for the bot is in the [[http://github.com/prb/twitter-json|twitter-json]] project on github.
-----
-CategoryJackson
