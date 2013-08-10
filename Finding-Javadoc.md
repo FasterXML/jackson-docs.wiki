@@ -16,3 +16,11 @@ Or you can access Javadocs via individual project repositories as well; they typ
  * [Annotations](../../jackson-annotations/wiki)
  * [Core (streaming API)](../../jackson-core/wiki)
  * [Databind](../../jackson-databind/wiki/Documentation)
+
+### Data formats
+
+ * [Avro](../../jackson-dataformat-avro)
+ * [CSV](../../jackson-dataformat-csv)
+ * [Smile](../../jackson-dataformat-smile)
+ * [XML](../../jackson-dataformat-xml)
+ * [YAML](../../jackson-dataformat-yaml)
