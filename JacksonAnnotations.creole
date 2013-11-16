@@ -4,8 +4,8 @@ Here is a brief outline of Jackson annotations that exist as of version 2.2.
 
 === Annotation class: general ===
 
- * {{{@JsonAutoDetect}}} (class): which kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
-  * Starting with [[JacksonRelease15 | Jackson 1.5]], this annotation has many more properties to granularly configure [[JacksonFeatureAutoDetect | Jackson property auto-detection]] settings.
+ * `@JsonAutoDetect` (`class`): which kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
+  * Starting with [1.5](JacksonRelease15), this annotation has many more properties to granularly configure [Jackson property auto-detection](JacksonFeatureAutoDetect) settings.
  * {{{@JsonIgnore}}} (method/field): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
  * ([[JacksonRelease11 | Jackson 1.1+]]) {{{@JsonProperty}}} (method, field) can be used to denote:
   * Property to serialize (when applied to a "getter" method)
