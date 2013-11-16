@@ -5,20 +5,20 @@ Version in which an annotation was added is included, if it was after version [2
 
 ## Annotation class: general
 
- * `@JsonAutoDetect` (_class_): what kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
- * `@JsonIgnore` (_method/field_): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
- * `@JsonProperty` (_method, field_) can be used to denote:
-  * Property to serialize (when applied to a "getter" method)
-  * Property to deserialize (when applied to a "setter" method)
-  * Field-backed property to serialize and deserialize (when applied to a non-static member field)
-  * Takes optional property name parameter, omitting the parameter results in property name defaulting to method/field name, so that:
-   * Method `int size()` would be considered a getter for integer property "size"
-   * Method `void size(int)` would be considered a setter for integer property "size"
-   * Field `String FirstName` would be considered accessible String property with name "FirstName" (no name mangling used for field names)
- * `@JsonIgnoreProperties` (_class_) can be used to indicate that certain properties are to be ignored for serialization and/or deserialization (handling differs a bit depending on which operation is affected):
-  * `String[]` value() defines '''logical''' property names to ignore (names derived from getter/setter names, or by explicit annotations)
-  * `boolean ignoreUnknown()` defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
- * `@JsonUnwrapped` (_property; i.e method, field_) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
+* `@JsonAutoDetect` (_class_): what kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
+* `@JsonIgnore` (_method/field_): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
+* `@JsonIgnoreProperties` (_class_, _property_) can be used to indicate that certain properties are to be ignored for serialization and/or deserialization (handling differs a bit depending on which operation is affected):
+    * `String[]` value() defines '''logical''' property names to ignore (names derived from getter/setter names, or by explicit annotations)
+   * `boolean ignoreUnknown()` defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
+* `@JsonProperty` (_method, field_) can be used to denote:
+    * Property to serialize (when applied to a "getter" method)
+    * Property to deserialize (when applied to a "setter" method)
+    * Field-backed property to serialize and deserialize (when applied to a non-static member field)
+    * Takes optional property name parameter, omitting the parameter results in property name defaulting to method/field name, so that:
+        * Method `int size()` would be considered a getter for integer property "size"
+        * Method `void size(int)` would be considered a setter for integer property "size"
+        * Field `String FirstName` would be considered accessible String property with name "FirstName" (no name mangling used for field names)
+* `@JsonUnwrapped` (_property; i.e method, field_) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
 
 ## Annotation class: Polymorphic type handling
 
