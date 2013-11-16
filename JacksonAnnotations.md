@@ -1,44 +1,47 @@
 # Jackson Core (Data-Binding) Annotations
 
 Here is a brief outline of Jackson annotations that exist as of version 2.3.
+Version in which an annotation was added is included, if it was after version 2.0.
 
 ## Annotation class: general
 
- * `@JsonAutoDetect` (`class`): which kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
-  * Starting with [1.5](JacksonRelease15), this annotation has many more properties to granularly configure [Jackson property auto-detection](JacksonFeatureAutoDetect) settings.
- * {{{@JsonIgnore}}} (method/field): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
- * ([[JacksonRelease11 | Jackson 1.1+]]) {{{@JsonProperty}}} (method, field) can be used to denote:
+ * `@JsonAutoDetect` (_class_): what kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
+ * `@JsonIgnore` (_method/field_): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
+ * `@JsonProperty` (_method, field_) can be used to denote:
   * Property to serialize (when applied to a "getter" method)
   * Property to deserialize (when applied to a "setter" method)
   * Field-backed property to serialize and deserialize (when applied to a non-static member field)
   * Takes optional property name parameter, omitting the parameter results in property name defaulting to method/field name, so that:
-   * Method {{{int size()}}} would be considered a getter for integer property "size"
-   * Method {{{void size(int)}}} would be considered a setter for integer property "size"
-   * Field {{{String FirstName}}} would be considered accessible String property with name "FirstName" (no name mangling used for field names)
- * ([[JacksonRelease14 | Jackson 1.4+]]) {{{@JsonIgnoreProperties}}} (class) can be used to indicate that certain properties are to be ignored for serialization and/or deserialization (handling differs a bit depending on which operation is affected):
-  * String[] value() defines '''logical''' property names to ignore (names derived from getter/setter names, or by explicit annotations)
-  * boolean ignoreUnknown() defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
- * ([[JacksonRelease19 | Jackson 1.9+]]) {{{@JsonUnwrapped}}} (property; i.e method, field) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
+   * Method `int size()` would be considered a getter for integer property "size"
+   * Method `void size(int)` would be considered a setter for integer property "size"
+   * Field `String FirstName` would be considered accessible String property with name "FirstName" (no name mangling used for field names)
+ * `@JsonIgnoreProperties` (_class_) can be used to indicate that certain properties are to be ignored for serialization and/or deserialization (handling differs a bit depending on which operation is affected):
+  * `String[]` value() defines '''logical''' property names to ignore (names derived from getter/setter names, or by explicit annotations)
+  * `boolean ignoreUnknown()` defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
+ * `@JsonUnwrapped` (_property; i.e method, field_) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
 
 ## Annotation class: Polymorphic type handling
 
-Starting with [[JacksonRelease15 | version 1.5]], Jackson allows fully configurable [[JacksonPolymorphicDeserialization | Polymorphic Type Handling]], using following annotations:
+Jackson allows fully configurable
+_Polymorphic Type Handling_, using following annotations:
 
- * {{{@JsonTypeInfo}}} (class) is the main annotation used to enable polymorphic type handling for a type and its subtypes.
-  * {{{@JsonSubTypes}}} (class) allows enumerating sub-types (classes) of given class: it is used if (and only if) sub-types can not be otherwise detected. This is the case when logical type names are used instead of physical Java class names
-  * {{{@JsonTypeName}}} (class) is used to define logical type name for a class
-  * {{{@JsonTypeResolver}}} (class) can be used to plug in a custom type information handler, to replace default one (for specific class)
-  * {{{@JsonTypeIdResolver}}} (class) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
+ * `@JsonTypeInfo` (_class_) is the main annotation used to enable polymorphic type handling for a type and its subtypes.
+  * `@JsonSubTypes` (_class_) allows enumerating sub-types (classes) of given class: it is used if (and only if) sub-types can not be otherwise detected. This is the case when logical type names are used instead of physical Java class names
+  * `@JsonTypeName` (_class_) is used to define logical type name for a class
+  * `@JsonTypeResolver` (_class_) can be used to plug in a custom type information handler, to replace default one (for specific class)
+  * `@JsonTypeIdResolver` (_class_) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
 
 ## Annotation class: Instance dependencies
 
 Cyclic dependencies are tricky things to handle. Jackson offers some annotation-based support for handling them:
 
- * {{{@JsonManagedReference}}} and {{{@JsonBackReference}}} (available since [[JacksonRelease16 | version 1.6]]) can be used to properly handle [[JacksonFeatureBiDirReferences| child/parent references]]; formerly such reference could handle cyclic dependencies (and error); or require manual handling.
+ * `@JsonManagedReference` and `@JsonBackReference` can be used to properly handle so-called _child/parent references_; formerly such reference could handle cyclic dependencies (and error); or require manual handling.
+
+TODO: include `@JsonTypeInfo`
 
 ## Annotation class: serialization
 
- * {{{@JsonValue}}}(method): used to mark a method thats return value is to be used as serialization for the object; often used to mark String-producing methods (like {{{toString()}}}) to produce JSON primitive value serialization
+ * `@JsonValue` (_method_): used to mark a method thats return value is to be used as serialization for the object; often used to mark String-producing methods (like `toString()`) to produce JSON primitive value serialization
  * ([[JacksonRelease11 | Jackson 1.1+]]) {{{@JsonSerialize}}} (method, field) can be used to denote:
   * Explicit serializer to use, with {{{using(JsonSerializer)}}} property
   * Explicit type to use (instead of actual run time type), with {{{as(JsonSerializer)}}} property (must be compatible with run time type, i.e. super-type)
@@ -73,10 +76,6 @@ Jackson 1.0 also defined following legacy annotations
 Jackson 1.0 also defined following legacy annotations:
 
  * {{{@JsonSetter}}} (method): used to mark setter methods needed by deserialization, as well as configure "logical" (external) name of the associated property (if it needs to differ from Bean naming convention)
- * (*Removed from 1.9!*) {{{@JsonClass}}} (method, class): used to specify concrete type to deserialize to, instead of declared type (must be same type or subtype) -- replaced by {{{@JsonDeserialize.as}}}
- * (*Removed from 1.9!*) {{{@JsonContentClass}}} (method): similar to {{{@JsonClass}}}, but used with Map/Collection/array content values -- replaced by {{{@JsonDeserialize.contentAs}}}
- * (*Removed from 1.9!*) {{{@JsonKeyClass}}} (method, class): similar to {{{@JsonClass}}}, but used with Map key values -- replaced by {{{@JsonDeserialize.keyAs}}}
- * (*Removed from 1.5!*) {{{@JsonUseDeserializer}}} (method, class): used to specify deserializer to use, instead of locating it based on declared type (replaced by {{{@JsonDeserialize}}})
 
 Regarding type-definining annotations: since annotations can not defined Generic type information, but formal declarations can, the actual type information will be a combination of the two: for example, if formal type is _List<String>_, and one of annotations above defines real class to be _ArrayList_, actual type used would be _ArrayList<String>_.
 
