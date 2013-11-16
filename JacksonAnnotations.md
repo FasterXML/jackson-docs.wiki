@@ -3,14 +3,19 @@
 Here is a brief outline of Jackson annotations that exist as of version [2.3](JacksonRelease23).
 Version in which an annotation was added is included, if it was after version [2.0](JacksonRelease20).
 
+Applicability indicator like "(_class_, _property_)" defines where annotation can be used; pseudo-type of _property_ indicates any of (_method_, _field_, _constructor parameter_).
+
+* _Class_ means that annotation can be added to types
+* _property_ indicates that annotation can be used on _fields_, _methods_ and _constructor parameters_
+
 ## Annotation class: general
 
 * `@JsonAutoDetect` (_class_): what kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
-* `@JsonIgnore` (_method/field_): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
+* `@JsonIgnore` (_property_): annotation used to completely disregard annotated method, regardless of auto-detection or other annotations
 * `@JsonIgnoreProperties` (_class_, _property_) can be used to indicate that certain properties are to be ignored for serialization and/or deserialization (handling differs a bit depending on which operation is affected):
     * `String[]` value() defines '''logical''' property names to ignore (names derived from getter/setter names, or by explicit annotations)
-   * `boolean ignoreUnknown()` defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
-* `@JsonProperty` (_method, field_) can be used to denote:
+    * `boolean ignoreUnknown()` defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
+* `@JsonProperty` (_property_) can be used to denote:
     * Property to serialize (when applied to a "getter" method)
     * Property to deserialize (when applied to a "setter" method)
     * Field-backed property to serialize and deserialize (when applied to a non-static member field)
@@ -18,6 +23,8 @@ Version in which an annotation was added is included, if it was after version [2
         * Method `int size()` would be considered a getter for integer property "size"
         * Method `void size(int)` would be considered a setter for integer property "size"
         * Field `String FirstName` would be considered accessible String property with name "FirstName" (no name mangling used for field names)
+* `@JsonPropertyDescription` (_property_) can be used to define a human readable description for a logical property.
+    * Currently only used by [JSON Schema module](https://github.com/FasterXML/jackson-module-jsonSchema) to include description
 * `@JsonUnwrapped` (_property; i.e method, field_) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
 
 ## Annotation class: Polymorphic type handling
@@ -25,17 +32,17 @@ Version in which an annotation was added is included, if it was after version [2
 Jackson allows fully configurable
 _Polymorphic Type Handling_, using following annotations:
 
- * `@JsonTypeInfo` (_class_) is the main annotation used to enable polymorphic type handling for a type and its subtypes.
-  * `@JsonSubTypes` (_class_) allows enumerating sub-types (classes) of given class: it is used if (and only if) sub-types can not be otherwise detected. This is the case when logical type names are used instead of physical Java class names
-  * `@JsonTypeName` (_class_) is used to define logical type name for a class
-  * `@JsonTypeResolver` (_class_) can be used to plug in a custom type information handler, to replace default one (for specific class)
-  * `@JsonTypeIdResolver` (_class_) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
+* `@JsonTypeInfo` (_class_) is the main annotation used to enable polymorphic type handling for a type and its subtypes.
+* `@JsonSubTypes` (_class_) allows enumerating sub-types (classes) of given class: it is used if (and only if) sub-types can not be otherwise detected. This is the case when logical type names are used instead of physical Java class names
+* `@JsonTypeName` (_class_) is used to define logical type name for a class
+* `@JsonTypeResolver` (_class_) can be used to plug in a custom type information handler, to replace default one (for specific class)
+* `@JsonTypeIdResolver` (_class_) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
 
 ## Annotation class: Instance dependencies
 
 Cyclic dependencies are tricky things to handle. Jackson offers some annotation-based support for handling them:
 
- * `@JsonManagedReference` and `@JsonBackReference` can be used to properly handle so-called _child/parent references_; formerly such reference could handle cyclic dependencies (and error); or require manual handling.
+* `@JsonManagedReference` and `@JsonBackReference` can be used to properly handle so-called _child/parent references_; formerly such reference could handle cyclic dependencies (and error); or require manual handling.
 
 TODO: include `@JsonTypeInfo`
 
