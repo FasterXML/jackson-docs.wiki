@@ -1,7 +1,7 @@
 # Jackson Core (Data-Binding) Annotations
 
-Here is a brief outline of Jackson annotations that exist as of version 2.3.
-Version in which an annotation was added is included, if it was after version 2.0.
+Here is a brief outline of Jackson annotations that exist as of version [2.3](JacksonRelease23).
+Version in which an annotation was added is included, if it was after version [2.0](JacksonRelease20).
 
 ## Annotation class: general
 
@@ -48,11 +48,11 @@ TODO: include `@JsonTypeInfo`
   * Which bean properties to include (based on kind of value they have) with `include()` property: by default all properties are included, but can omit null-valued properties or properties with "default" value (value assigned by default bean constructor)
  * `@JsonPropertyOrder` (class) can be used to indicate explicit (but possibly partial) ordering for properties on serialization.
   * `String[] value()` defines order for included properties (values contained are '''logical''' property names) affected
-   * In absence of explicit ordering, creator-associated properties are output before other properties (from version 1.4 onwards); but this has lower precedence than explicit ordering.
+   * In absence of explicit ordering, creator-associated properties are output before other properties; but this has lower precedence than explicit ordering.
   * `boolean alphabetic()` (default 'false'): defines whether to order properties alphabetically for output, unless explicit ordering exists
    * Has lower priority than other settings: creator-associated properties have higher precedence.
  * `@JsonView` (_method, field_) can be used to indicate whether associated property is part of specific [JSON View]](JacksonJsonViews).
-  * As of [[JacksonRelease16 | 1.6]], this annotation indicates that associated field/method is to be auto-detected as a property (even if it's not named or have visibility to be otherwise auto-detected)
+  * Also indicates that associated field/method is to be auto-detected as a property (even if it's not named or have visibility to be otherwise auto-detected)
  * `@JsonFilter` (_class_): indicates which `BeanPropertyFilter` to use for dynamic filtering of properties of annotated class. In addition, one has to define `PropertyFilterProvider` for `ObjectWriter` (either using `ObjectMapper.filteredWriter()`, or `ObjectWriter.withFilters()`) that is used to dynamically resolve actual filter in use when serializing.
  * `@JsonIgnoreType` (_class_): indicates that properties with annotated type are never to be serialized; this is useful for ignoring metadata accessors used by proxy types or generated classes.
 
