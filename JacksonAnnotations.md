@@ -1,8 +1,8 @@
-== Jackson Core (Data-Binding) Annotations ==
+# Jackson Core (Data-Binding) Annotations
 
-Here is a brief outline of Jackson annotations that exist as of version 2.2.
+Here is a brief outline of Jackson annotations that exist as of version 2.3.
 
-=== Annotation class: general ===
+## Annotation class: general
 
  * `@JsonAutoDetect` (`class`): which kinds of methods (setters, getters, creators) can be auto-detected, in addition to explicit marking using annotations
   * Starting with [1.5](JacksonRelease15), this annotation has many more properties to granularly configure [Jackson property auto-detection](JacksonFeatureAutoDetect) settings.
@@ -20,7 +20,7 @@ Here is a brief outline of Jackson annotations that exist as of version 2.2.
   * boolean ignoreUnknown() defines whether "unknown" JSON properties can be silently ignored during deserialization or not; does not affect serialization.
  * ([[JacksonRelease19 | Jackson 1.9+]]) {{{@JsonUnwrapped}}} (property; i.e method, field) Properties that are marked with this annotation will be "unwrapped", that is, properties that would normally be written as properties of a child JSON Object are instead added as properties of enclosing JSON Object.
 
-=== Annotation class: Polymorphic type handling ===
+## Annotation class: Polymorphic type handling
 
 Starting with [[JacksonRelease15 | version 1.5]], Jackson allows fully configurable [[JacksonPolymorphicDeserialization | Polymorphic Type Handling]], using following annotations:
 
@@ -30,13 +30,13 @@ Starting with [[JacksonRelease15 | version 1.5]], Jackson allows fully configura
   * {{{@JsonTypeResolver}}} (class) can be used to plug in a custom type information handler, to replace default one (for specific class)
   * {{{@JsonTypeIdResolver}}} (class) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
 
-=== Annotation class: Instance dependencies ===
+## Annotation class: Instance dependencies
 
 Cyclic dependencies are tricky things to handle. Jackson offers some annotation-based support for handling them:
 
  * {{{@JsonManagedReference}}} and {{{@JsonBackReference}}} (available since [[JacksonRelease16 | version 1.6]]) can be used to properly handle [[JacksonFeatureBiDirReferences| child/parent references]]; formerly such reference could handle cyclic dependencies (and error); or require manual handling.
 
-=== Annotation class: serialization ===
+## Annotation class: serialization
 
  * {{{@JsonValue}}}(method): used to mark a method thats return value is to be used as serialization for the object; often used to mark String-producing methods (like {{{toString()}}}) to produce JSON primitive value serialization
  * ([[JacksonRelease11 | Jackson 1.1+]]) {{{@JsonSerialize}}} (method, field) can be used to denote:
@@ -60,7 +60,7 @@ Jackson 1.0 also defined following legacy annotations
   * NOTE: removed in [[JacksonRelease15 | Jackson 1.5]] (replaced by {{{@JsonSerialize}}})
  * {{{@JsonWriteNullProperties}}} (class): used to suppress writing out of properties that have null value
 
-=== Annotation class: deserialization ===
+## Annotation class: deserialization
 
  * {{{@JsonAnySetter}}} (method): used to mark 2-argument (String == key, Object == value) method to call when an unknown property is encountered (instead of throwing an excpetion)
  * ([[JacksonRelease12 | Jackson 1.2+]]) {{{@JsonCreator}}} (method): used to mark static methods to use for instantiating instances of type that contains method (must have single-argument signature with String/int/double argument). Needed for non-public methods, or ones named something other than "valueOf".
@@ -80,9 +80,9 @@ Jackson 1.0 also defined following legacy annotations:
 
 Regarding type-definining annotations: since annotations can not defined Generic type information, but formal declarations can, the actual type information will be a combination of the two: for example, if formal type is _List<String>_, and one of annotations above defines real class to be _ArrayList_, actual type used would be _ArrayList<String>_.
 
-=== See also ===
+## See also
 
-As of Jackson 1.1, it is also possible to use [[JacksonJAXBAnnotations | JAXB annotations]] in addition to or instead of these core annotations.
+It is also possible to use [JAXB annotations](https://github.com/FasterXML/jackson-module-jaxb-annotations) in addition to or instead of these core annotations.
 
 ----
 CategoryJackson
