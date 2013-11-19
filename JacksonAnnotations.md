@@ -5,4 +5,4 @@ They are documented along with documentation for specific module that either def
 
 * [Core Jackson annotations](../../jackson-annotations/wiki/Jackson-Annotations)
 * [Jackson Databind annotations](../../jackson-databind/wiki/Databind-Annotations)
-* [Support for JAXB annotations](https://github.com/FasterXML/jackson-module-jaxb-annotations/wiki) 
+* [Support for JAXB annotations](../../jackson-module-jaxb-annotations/) 
