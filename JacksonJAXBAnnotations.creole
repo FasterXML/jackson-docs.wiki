@@ -86,10 +86,10 @@ Following annotations refer to concepts that do not exist with JSON, and thus ar
 They could theoretically be supported if Jackson was to produce XML
 
  * {{{@javax.xml.bind.annotation.XmlAttachmentRef}}}
- * {{{@link javax.xml.bind.annotation.XmlInlineBinaryData}
+ * {{{@link javax.xml.bind.annotation.XmlInlineBinaryData}}}
  * {{{@link javax.xml.bind.annotation.XmlMimeType}}}
  * {{{@link javax.xml.bind.annotation.XmlMixed}}} (since JSON has no concept of mixed content)
- * {{{@link javax.xml.bind.annotation.XmlRegistry}
+ * {{{@link javax.xml.bind.annotation.XmlRegistry}}}
  * {{{@link javax.xml.bind.annotation.XmlSchema}}}
  * {{{@link javax.xml.bind.annotation.XmlSchemaType}}}
  * {{{@link javax.xml.bind.annotation.XmlSchemaTypes}}}
