@@ -15,7 +15,7 @@ Or you can access Javadocs via individual project repositories as well; they typ
 
  * [Annotations](../../jackson-annotations/wiki)
  * [Core (streaming API)](../../jackson-core/wiki)
- * [Databind](../../jackson-databind/wiki/Documentation)
+ * [Databind](../../jackson-databind/wiki)
 
 ### Data formats
 
