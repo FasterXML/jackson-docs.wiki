@@ -1,6 +1,6 @@
 == Direct Field Access ==
 
-Prior to [[JacksonRelease12 | version 1.2]], [[JacksonHome | Jackson]] only allowed serialization / deserialization of properties inferred by presence of "getter" (get{{{PropertyName}}}) and "setter" (set{{{PropertyName}}}) properties. But starting with 1.2, member fields can also directly represent properties.
+Prior to [[version 1.2|http://wiki.fasterxml.com/JacksonRelease12]], Jackson only allowed serialization/deserialization of properties inferred by presence of "getter" (get{{{PropertyName}}}) and "setter" (set{{{PropertyName}}}) properties. But starting with 1.2, member fields can also directly represent properties.
 
 By default, a member field can represent a property if it:
 
@@ -13,7 +13,7 @@ and it is either
  1. Public AND Field auto-detection is enabled (annotation {{{@JsonAutoDetect}}} for class includes {{{Method.Field}}} -- this is true by default), OR
  2. Has associated property definition annotation; {{{@JsonProperty}}}, {{{@JsonSerialize}}} or {{{@JsonDeserialize}}}
 
-If so, field in question will define a property. Name of the property is same as that of the field unless explicitly defined by associated {{{@JsonProperty}}} (which takes property name as its 'value').
+If so, the field in question will define a property. The name of the property is same as that of the field unless explicitly defined by associated {{{@JsonProperty}}} (which takes the property name as its 'value').
 
 === Name collisions ===
 
