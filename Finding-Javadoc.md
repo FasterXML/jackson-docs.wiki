@@ -5,7 +5,7 @@ Sadly, the SEO situation for Jackson javadoc is not very good; random google sea
 Jackson 2.x is maintained via a slew of individual github pages in the FasterXML Organization. 
 The javadoc for each project is published via its gh-pages branch. So, to find the javadoc for a class, you can construct a URL like:
 
-    http://fasterxml.github.com/jackson-databind/javadoc/2.2.0/index.html
+    http://fasterxml.github.com/jackson-databind/javadoc/2.5/index.html
 
 (substitute in the name of the particular project you are looking for)
 
