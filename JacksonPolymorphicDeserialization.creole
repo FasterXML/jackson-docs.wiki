@@ -9,7 +9,8 @@ Polymorphic type handling here means ability to enable addition of enough type i
     public Animal animal;
   }
 
-  static class Animal { // All animals have names, for our demo purposes... public String name;
+  static class Animal { // All animals have names, for our demo purposes... 
+     public String name;
      protected Animal() { }
   }
 
