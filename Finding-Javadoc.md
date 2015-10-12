@@ -22,7 +22,7 @@ Or you can access Javadocs via individual project repositories as well; they typ
 * [Avro](../../jackson-dataformat-avro/wiki)
 * [CBOR](../../jackson-dataformat-cbor/wiki)
 * [CSV](../../jackson-dataformat-csv/wiki)
-* [Protobuf](../../jackson-dataformat-protobuf/wiki) (NEW: will be part of 2.6)
+* [Protobuf](../../jackson-dataformat-protobuf/wiki) (NEW: added in 2.6)
 * [Smile](../../jackson-dataformat-smile/wiki)
 * [XML](../../jackson-dataformat-xml/wiki)
 * [YAML](../../jackson-dataformat-yaml/wiki)
