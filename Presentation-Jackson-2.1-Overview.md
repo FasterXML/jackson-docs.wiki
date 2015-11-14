@@ -202,16 +202,16 @@ where are two ways to represent `List` "points"; either as "wrapped" (which Jack
 
     <POJO> <!-- wrapped notation -->
       <points>
-         <points><x>1</x></y>2</y></points>
-         <points><x>1</x></y>2</y></points>
+         <points><x>1</x><y>2</y></points>
+         <points><x>1</x><y>2</y></points>
       </points>
     </POJO>
 
 or as "unwrapped", in which there is no XML element matching the List property; instead, only values have their elements:
 
     <POJO> <!-- unwrapped notation -->
-      <points><x>1</x></y>2</y></points>
-      <points><x>1</x></y>2</y></points>
+      <points><x>1</x><y>2</y></points>
+      <points><x>1</x><y>2</y></points>
     </POJO>
 
 Jackson 2.1 will still default to "wrapped" notation; but you have couple of ways to change that:
