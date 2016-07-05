@@ -19,10 +19,11 @@ Or you can access Javadocs via individual project repositories as well; they typ
 
 ### Data formats
 
-* [Avro](../../jackson-dataformat-avro/wiki)
-* [CBOR](../../jackson-dataformat-cbor/wiki)
+* [Avro](../../jackson-dataformats-binary/wiki)
+* [CBOR](../../jackson-dataformats-binary/wiki)
 * [CSV](../../jackson-dataformat-csv/wiki)
-* [Protobuf](../../jackson-dataformat-protobuf/wiki) (NEW: added in 2.6)
-* [Smile](../../jackson-dataformat-smile/wiki)
+* [Properties](../../jackson-dataformat-properties/wiki) (NEW: added in 2.7.4)
+* [Protobuf](../../jackson-dataformats-binary/wiki) (added in 2.6)
+* [Smile](../../jackson-dataformats-binary/wiki)
 * [XML](../../jackson-dataformat-xml/wiki)
 * [YAML](../../jackson-dataformat-yaml/wiki)
