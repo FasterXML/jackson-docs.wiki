@@ -32,7 +32,7 @@ objectMapper.getDeserializationConfig().addMixInAnnotations(Target.class, MixIn.
 
 Or, starting with [[JacksonRelease17 | Jackson 1.7]] you can do this more conveniently via [[JacksonFeatureModules | Module]] interface: if you extend SimpleModule, you can do:
 
-{{{#!java
+```java
 public class MyModule extends SimpleModule
 {
   public MyModule() {
@@ -45,7 +45,7 @@ public class MyModule extends SimpleModule
     // and so on
   }
 }
-}}}
+```
 
 which will register mix-ins with both serializer and deserialization configurations.
 
