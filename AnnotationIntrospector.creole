@@ -10,8 +10,8 @@ In 1.x:
 
 === Role ===
 
-Annotation introspectors are amongst most powerful entities that guide configuration of all aspects of serialization and deserialization.
-{{{AnnotationIntrospector}}} defines API that various SerializerFactory and DeserializerFactory implementations use to find out what annotation overrides to apply; but without having to know details of how annotations are used. Introspector is then responsible for translating physical annotations (like [[JacksonAnnotations | Jackson]] and [[JacksonJAXBAnnotations | JAXB]] annotations) into logical meaning ("call this property 'BAR' instead of what bean naming convention would say")
+Annotation introspectors are amongst the most powerful entities that guide configuration of all aspects of serialization and deserialization.
+{{{AnnotationIntrospector}}} defines an API that various SerializerFactory and DeserializerFactory implementations use to find out what annotation overrides to apply; but without having to know any details of how annotations are used. Introspector is then responsible for translating physical annotations (like [[JacksonAnnotations | Jackson]] and [[JacksonJAXBAnnotations | JAXB]] annotations) into logical meaning ("call this property 'BAR' instead of what bean naming convention would say")
 
 Instances need to be fully thread-safe, which usually means they are stateless.
 
