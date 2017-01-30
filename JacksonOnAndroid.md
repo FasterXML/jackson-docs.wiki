@@ -5,7 +5,7 @@ This page contains information on various aspects of usage that are specific to 
 While there are no standardized settings for ProGuard usage, users have contributed sample settings
 that may be of use. We are happy to accept more suggestions.
 
-Here are sample settings by Tobias P (`johnjohndoe@github`):
+Here are sample settings by [@johnjohndoe](http://github.com/johnjohndoe):
 
 ```
 # Jackson
