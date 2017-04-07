@@ -2,9 +2,9 @@ Feature: Mix-in Annotations
 
 (see Jira entry http://jira.codehaus.org/browse/JACKSON-76 for details)
 
-Before [[JacksonRelease12 | version 1.2]] configuring serialization could only be done using one of 2 ways:
+Before [[version 1.2 | JacksonRelease12]] configuring serialization could only be done using one of 2 ways:
 
- * Modify bean classes by adding [[JacksonAnnotations | annotations]], OR
+ * Modify bean classes by adding [[annotations | JacksonAnnotations]], OR
  * Writing custom serializers/deserializers
 
 And for third-party classes (or classes that should not have any dependency to Jackson package, including annotation definitions), only second option was available. But that means significant additional work -- wouldn't it be nice to be able to use annotations for configuration, without having to embed them within code?
@@ -112,7 +112,7 @@ Here are some notes on what kinds of annotations can be used, and for what purpo
 
 Here is some related documentation:
 
- * [[http://www.cowtowncoder.com/blog/archives/2009/08/entry_305.html | Jackson 1.2: use Mix-In Annotations to reuse, decouple]]
+ * [[Jackson 1.2: use Mix-In Annotations to reuse, decouple | http://www.cowtowncoder.com/blog/archives/2009/08/entry_305.html]]
 
 ----
 CategoryJackson
