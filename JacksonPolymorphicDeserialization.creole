@@ -201,7 +201,7 @@ Here are some aspects that should be customizable:
 
 Current thinking is to support multiple Type Metadata methods as well as multiple inclusion methods. And since these are somewhat orthogonal, allow different combinations of the two. And finally make aspects configurable with sensible defaults, to try to fulfill sometimes conflicting goals of simplicity (as close to "zero configuration" as possible) and configurability (ability to customize behavior to exact needs and preferences).
 
-As with other configurability for Jackson, emphasis will initially be on allowing configuration using Java Annotations. Benefits include some level of type-safety, as well as flexibility when using [[JacksonMixInAnnotations | Annotation Mix-ins]].
+As with other configurability for Jackson, emphasis will initially be on allowing configuration using Java Annotations. Benefits include some level of type-safety, as well as flexibility when using [[Annotation Mix-ins | JacksonMixInAnnotations]].
 
 ==== 4.4.1 Baseline: global defaults ====
 
