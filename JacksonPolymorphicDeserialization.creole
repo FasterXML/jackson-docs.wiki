@@ -1,6 +1,6 @@
 Feature: '''Polymorphic Type Handling''', PTH, (formerly known as "Polymorphic Deserialization")
 
-(see Jira entry [[http://jira.codehaus.org/browse/JACKSON-91 | JACKSON-91]] for details)
+(see Jira entry [[JACKSON-91 | http://jira.codehaus.org/browse/JACKSON-91]] for details)
 
 Polymorphic type handling here means ability to enable addition of enough type information so that deserializer can instantiate correct subtype of a value, even if declaration of the field/setter/creator method only has single type (supertype) defined. So, for example, type {{{Zoo}}} below can be serialized AND deserialized properly:
 
@@ -84,7 +84,7 @@ We could have chosen differently as follows:
  * To plug in custom type id resolver use {{{@JsonTypeIdResolver}}}
  * To plug in custom type resolver use {{{@JsonTypeResolver}}}
 
-Finally: it is also possible to use [[JacksonJAXBAnnotations | JAXB]] annotations to indicate need for adding type information (see {{{@XmlElements}}} for details).
+Finally: it is also possible to use [[JAXB | JacksonJAXBAnnotations]] annotations to indicate need for adding type information (see {{{@XmlElements}}} for details).
 
 == 2. On type ids ==
 
@@ -94,7 +94,7 @@ This relationship is defined by:
  * Specify sub-classes using {{{@JsonSubTypes}}} annotation: without this, deserializer will not be able to locate sub-types to use
  * Specify logical names for sub-classes using either {{{@JsonTypeName}}} (for type being named), OR list name within {{{@JsonSubTypes}}} entry for sub-class (if both are defined, one defined in {{{@JsonSubTypes}}} has precedence). 
 
-Alternatively, you can also use [[JacksonJAXBAnnotations | JAXB]] annotations (specifically, {{{@XmlElements}}}) to establish type names; as well as need to included type information.
+Alternatively, you can also use [[JAXB | JacksonJAXBAnnotations]] annotations (specifically, {{{@XmlElements}}}) to establish type names; as well as need to included type information.
 
 In future we may want to add additional methods for linking types with sub-types: current method is not optimal for use cases where subtypes may be added dynamically; and it does add unnecessary back-links between types (even if as annotation metadata).
 
@@ -112,7 +112,7 @@ For those interested in actual progress from basic desire ("should be able to se
 
 === 4.1. Definition of PTH ===
 
-[[http://en.wikipedia.org/wiki/Polymorphism_in_object-oriented_programming | Polymorphism]] is an Object-Oriented Design concept that Java implements by class inheritance. Here it just means ability to construct instances of sub-classes of a given declared class, based on which sub-class was actually serialized. That is, even though during serialization the declared type is a super-type, it should be possible for the deserializer to properly resolve actual expected type of the value to assign.
+[[Polymorphism | http://en.wikipedia.org/wiki/Polymorphism_in_object-oriented_programming]] is an Object-Oriented Design concept that Java implements by class inheritance. Here it just means ability to construct instances of sub-classes of a given declared class, based on which sub-class was actually serialized. That is, even though during serialization the declared type is a super-type, it should be possible for the deserializer to properly resolve actual expected type of the value to assign.
 
 Implementing support for polymorphic types is one of highest priority items for Jackson development. At the same time, implementation that covers require use cases (including cases where not all communicating systems run on Java platform) is not trivially simple to implement, so care has to be taken to create a simple, powerful and extensible design. To come up with such a design, let's first consider type design choices and alternatives that are available.
 
@@ -158,7 +158,7 @@ Different mechanisms have different trade-offs; for example:
 After deciding what type information (usually a Type Id of some kind) to add along with instance data, it is necessary to define how this information is to be included in actual JSON data. Some obvious methods of inclusion are:
 
  * Include type information directly as metadata properties, along with actual instance data. One challenge here is that whereas XML has mechanisms for dividing namespace (both via attribute/element choice and by using XML Namespaces), all JSON properties live in same namespace; that is, there is no natural division between data and metadta
- * Use a wrapping mechanism, similar to how [[http://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding | JAXB]] uses {{{@XmlElements}}} annotation (which is one way to achieve {{{PMD}}})
+ * Use a wrapping mechanism, similar to how [[JAXB | http://en.wikipedia.org/wiki/Java_Architecture_for_XML_Binding]] uses {{{@XmlElements}}} annotation (which is one way to achieve {{{PMD}}})
   * This style limits type metadata into JSON Strings, or types that can be converted to/from Strings (enums, numbers, other simple scalar types)
   * JSON offers two obvious choices: JSON Object and JSON Array wrapper (see below)
 
