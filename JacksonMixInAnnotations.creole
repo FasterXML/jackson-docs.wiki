@@ -101,7 +101,7 @@ objectMapper.getDeserializationConfig().addMixInAnnotations(Rectangle.class, Mix
 
 Here are some notes on what kinds of annotations can be used, and for what purpose:
 
- * All annotation sets that Jackson recognizes ([[JacksonAnnotations | core annotations]], [[JacksonJAXBAnnotations | JAXB extensions]]) can be mixed in
+ * All annotation sets that Jackson recognizes ([[core annotations | JacksonAnnotations]], [[JAXB extensions | JacksonJAXBAnnotations]]) can be mixed in
  * All kinds of annotations (member method, static method, field, constructor annotations) can be mixed in
  * Only method (and field) name and signature are used for matching annotations: access definitions (private, protected, ...) and method implementations are ignored
   * hint: since method implementations are ignored, it often makes sense to define mix-ins as interfaces or abstract classes
