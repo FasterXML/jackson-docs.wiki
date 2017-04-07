@@ -30,7 +30,7 @@ objectMapper.getSerializationConfig().addMixInAnnotations(Target.class, MixIn.cl
 objectMapper.getDeserializationConfig().addMixInAnnotations(Target.class, MixIn.class);
 }}}
 
-Or, starting with [[JacksonRelease17 | Jackson 1.7]] you can do this more conveniently via [[JacksonFeatureModules | Module]] interface: if you extend SimpleModule, you can do:
+Or, starting with [[Jackson 1.7 | JacksonRelease17]] you can do this more conveniently via [[Module | JacksonFeatureModules]] interface: if you extend SimpleModule, you can do:
 
 ```java
 public class MyModule extends SimpleModule
