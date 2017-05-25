@@ -51,7 +51,7 @@ which will register mix-ins with both serializer and deserialization configurati
 
 === Example use case ===
 
-Let us consider an example, where you have an existing class ("target class") {{{Point.class}}}, defined as:
+Let us consider an example, where you have an existing class ("target class") {{{Rectangle.class}}}, defined as:
 
 {{{
 public final class Rectangle {
