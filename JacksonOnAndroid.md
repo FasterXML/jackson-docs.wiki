@@ -21,4 +21,4 @@ Here are sample settings by [@johnjohndoe](http://github.com/johnjohndoe):
 -keepattributes SourceFile,LineNumberTable,*Annotation*,EnclosingMethod,Signature,Exceptions,InnerClasses
 ```
 
-To avoid wrong name based infered linkage between getter/setter method and field, it is recommended to disable MapperFeature.INFER_PROPERTY_MUTATORS.
+To avoid wrong name based infered linkage between getter/setter method and field, it is recommended to disable `MapperFeature.INFER_PROPERTY_MUTATORS`.
