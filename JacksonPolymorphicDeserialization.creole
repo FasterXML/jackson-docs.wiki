@@ -51,7 +51,7 @@ The only thing you can configure, then, is just which types (classes) are affect
 
  * JAVA_LANG_OBJECT: only affects properties of type {{{Object.class}}}
  * OBJECT_AND_NON_CONCRETE: affects {{{Object.class}}} and all non-concrete types (abstract classes, interfaces)
- * NON_CONCRETE_AND+_ARRAYS: same as above, and all array types of the same (direct elements are non-concrete types or {{{Object.class}}})
+ * NON_CONCRETE_AND_ARRAYS: same as above, and all array types of the same (direct elements are non-concrete types or {{{Object.class}}})
  * NON_FINAL: affects all types that are not declared 'final', and array types of non-final element types.
 
 This is often simplest initial way to enable enough type information to get things going.
