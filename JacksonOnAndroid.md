@@ -10,6 +10,8 @@ Here are sample settings by [@johnjohndoe](http://github.com/johnjohndoe):
 ```
 # Jackson
 -keep @com.fasterxml.jackson.annotation.JsonIgnoreProperties class * { *; }
+-keep @com.fasterxml.jackson.annotation.JsonCreator class * { *; }
+-keep @com.fasterxml.jackson.annotation.JsonValue class * { *; }
 -keep class com.fasterxml.** { *; }
 -keep class org.codehaus.** { *; }
 -keepnames class com.fasterxml.jackson.** { *; }
