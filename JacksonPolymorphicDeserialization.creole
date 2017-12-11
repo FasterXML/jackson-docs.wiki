@@ -1,7 +1,5 @@
 Feature: '''Polymorphic Type Handling''', PTH, (formerly known as "Polymorphic Deserialization")
 
-(see Jira entry [[JACKSON-91 | http://jira.codehaus.org/browse/JACKSON-91]] for details)
-
 Polymorphic type handling here means ability to enable addition of enough type information so that deserializer can instantiate correct subtype of a value, even if declaration of the field/setter/creator method only has single type (supertype) defined. So, for example, type {{{Zoo}}} below can be serialized AND deserialized properly:
 
 {{{
