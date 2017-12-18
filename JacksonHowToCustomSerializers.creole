@@ -56,18 +56,17 @@ If you want to output some other JSON value instead of null (mainly because some
 
 But there is specific concept of "null serializer" that you can use as follows:
 
-{{{
+```java
 // Configuration of ObjectMapper:
 {
-    // First: need a custom serializer provider
+   // First: need a custom serializer provider
    StdSerializerProvider sp = new StdSerializerProvider();
    sp.setNullValueSerializer(new NullSerializer());
    // And then configure mapper to use it
    ObjectMapper m = new ObjectMapper();
    m.setSerializerProvider(sp);
+   // Serialization as done using regular ObjectMapper.writeValue()
 }
-
-// serialization as done using regular ObjectMapper.writeValue()
 
 // and NullSerializer can be something as simple as:
 public class NullSerializer extends JsonSerializer<Object>
@@ -80,4 +79,4 @@ SerializerProvider provider)
        jgen.writeString("");
    }
 }
-}}}
+```
