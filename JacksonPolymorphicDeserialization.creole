@@ -36,7 +36,7 @@ First: there are actually two complementary ways to resolve this problem. Which 
 
 First, you can globally declare that certain types always require additional type information.
 Before going into details of how to do this, please note that there are security considerations regarding
-use of this mechanism -- these are explain later on in this section.
+use of this mechanism -- these are explained later on in this section.
 
 To enable use of (requirement for) type information for all objects, you will need to enable it
 by:
