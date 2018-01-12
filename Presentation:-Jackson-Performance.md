@@ -12,23 +12,23 @@ There are some basic ground rules to follow to ensure that Jackson processes thi
 Note that guidelines are shown in loosely decreasing order of importance.
 
 1. Reuse heavy-weight objects: `ObjectMapper` (data-binding) and `JsonFactory` (streaming API)
- * To a lesser degree, you may also want to reuse `ObjectReader` and `ObjectWriter` instances -- this is just some icing on the cake, but they are fully thread-safe and reusable
+   * To a lesser degree, you may also want to reuse `ObjectReader` and `ObjectWriter` instances -- this is just some icing on the cake, but they are fully thread-safe and reusable
 1. Close things that need to be closed: `JsonParser`, `JsonGenerator`
- * This helps reuse underlying things such as symbol tables, reusable input/output buffers
- * Nothing to close for `ObjectMapper`
+   * This helps reuse underlying things such as symbol tables, reusable input/output buffers
+   * Nothing to close for `ObjectMapper`
 1. Use "unrefined" (least processed) forms of input: i.e., do not try decorating input sources and output targets:
- * Input: `byte[]` is best if you have it; `InputStream` second best; followed by `Reader` -- and in every case, do NOT try reading input into a String!
- * Output: `OutputStream` is best; `Writer` second best; and calling `writeValueAsString()` is the least efficient (why construct an intermediate String?)
- * Rationale: Jackson is very good at finding the most efficient (sometimes zero-copy) way to consume/produce JSON encoded data -- allow it do its magic
+   * Input: `byte[]` is best if you have it; `InputStream` second best; followed by `Reader` -- and in every case, do NOT try reading input into a String!
+   * Output: `OutputStream` is best; `Writer` second best; and calling `writeValueAsString()` is the least efficient (why construct an intermediate String?)
+   * Rationale: Jackson is very good at finding the most efficient (sometimes zero-copy) way to consume/produce JSON encoded data -- allow it do its magic
 1. If you need to re-process, then replay and don't re-parse
- * Sometimes you need to process things in multiple phases; for example, you may need to parse part of JSON encoded data to plan out further processing or data-binding rules, and/or modify intermediate presentation for further processing
- * Instead of writing out intermediate forms back as JSON (which will incur both JSON writing and reading overhead), it is better to use a more efficient intermediate form
- * The most efficient intermediate form is `TokenBuffer` (flat sequence of JSON Tokens); followed by JSON Tree model (`JsonNode`)
- * May also want to use `ObjectMapper.convertValue()`, to convert between Object types
+   * Sometimes you need to process things in multiple phases; for example, you may need to parse part of JSON encoded data to plan out further processing or data-binding rules, and/or modify intermediate presentation for further processing
+   * Instead of writing out intermediate forms back as JSON (which will incur both JSON writing and reading overhead), it is better to use a more efficient intermediate form
+   * The most efficient intermediate form is `TokenBuffer` (flat sequence of JSON Tokens); followed by JSON Tree model (`JsonNode`)
+   * May also want to use `ObjectMapper.convertValue()`, to convert between Object types
 1. Use `ObjectReader` method `readValues()` for reading sequences of the same POJO type
- * Functionally equivalent to calling `readValue()` multiple times, but both more convenient AND (slightly) more efficient
+   * Functionally equivalent to calling `readValue()` multiple times, but both more convenient AND (slightly) more efficient
 1. Prefer 'ObjectReader'/'ObjectWriter' over 'ObjectMapper'
- * `ObjectReader` and `ObjectWriter` are safer to use -- they are fully immutable and freely shareable between threads -- but they can also be bit more efficient, since they can avoid some of the lookups that `ObjectMapper` has to do
+   * `ObjectReader` and `ObjectWriter` are safer to use -- they are fully immutable and freely shareable between threads -- but they can also be bit more efficient, since they can avoid some of the lookups that `ObjectMapper` has to do
 
 ## Specific options for further improving performance
 
