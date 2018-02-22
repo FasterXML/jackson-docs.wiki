@@ -28,4 +28,4 @@ Tech talk at AirBNB (08-May-2013):
 
 From Jackson User's California meetup (08-Aug-2012), at Wordnik
 
-    * [Using Jackson with MongoDB](http://www.slideshare.net/rameshpidikiti/jackson-with-mongo-db)
+* [Using Jackson with MongoDB](http://www.slideshare.net/rameshpidikiti/jackson-with-mongo-db)
