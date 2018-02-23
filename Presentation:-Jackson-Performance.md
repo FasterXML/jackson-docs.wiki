@@ -1,12 +1,10 @@
 # Turbo-charging Jackson
 
-Although [Jackson JSON Processor](http://wiki.fasterxml.com/JacksonHome) is fast out-of-the-box, with default settings and common usage patterns, there are ways to make it process things even faster.
+Although [Jackson JSON Processor](https://github.com/FasterXML/jackson/) is fast out-of-the-box, with default settings and common usage patterns, there are ways to make it process things even faster.
 
 This presentation looks at couple of things you can use that can make a big difference in performance, for cases where every last drop of CPU power matters.
 
 ## Basics: Things You Should Do Anyway
-
-(note: this section is inspired by [Jackson Performance: best practices](http://wiki.fasterxml.com/JacksonBestPracticesPerformance) Wiki page at [FasterXML Jackson Wiki](http://wiki.fasterxml.com/JacksonHome)
 
 There are some basic ground rules to follow to ensure that Jackson processes things optimally. These are things that you should "do anyway", even if you do not have actual performance problems: think of them as an interpretation of the "Boy Scout Rule" ("Always leave the campground cleaner than you found it").
 Note that guidelines are shown in loosely decreasing order of importance.
@@ -43,9 +41,9 @@ There are two main criteria that differentiate the approaches listed below:
 
 ### Compatible, not so easy: Use the Streaming API
 
-The big benefit of the [Jackson Databind API](http://wiki.fasterxml.com/JacksonDataBinding) is the ease of use: with just a line or two of code you can convert between POJOs and JSON. But this convenience is not completely free: there is overhead involved in some of the automated processing, such as that of handling POJO property values using Java Reflection (compared to explicit calls to getters and setters).
+The big benefit of the [Jackson Databind API](JacksonDataBinding) is the ease of use: with just a line or two of code you can convert between POJOs and JSON. But this convenience is not completely free: there is overhead involved in some of the automated processing, such as that of handling POJO property values using Java Reflection (compared to explicit calls to getters and setters).
 
-So one straight-forward (if laborious) possibility is to rewrite data conversion to use the [Jackson Streaming API](http://wiki.fasterxml.com/JacksonStreamingApi).
+So one straight-forward (if laborious) possibility is to rewrite data conversion to use the [Jackson Streaming API](JacksonStreamingApi).
 With the Streaming API one has to construct `JsonParser`s and `JsonGenerator`s, and use low-level calls to read and write JSON as tokens.
 
 If you explicitly rewrite all the conversions to use the Streaming API instead of data binding, you may be able to increase throughput by 30-40%; and this without any changes to actual JSON produced.
