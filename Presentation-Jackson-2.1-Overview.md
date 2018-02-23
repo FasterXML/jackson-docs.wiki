@@ -103,7 +103,7 @@ New methods are:
 
 It may at first seem odd to see `InputStream` and `OutputStream` there: but these turn out to work reasonably well for passing chunks of data back and forth, and without requiring new abstractions.
 
-One thing to note is that there is no natural way to expose this via data-binding API. This means that to use this feature, you have to use [Streaming API](http://wiki.fasterxml.com/JacksonStreamingApi); that is, directly interact with `JsonParser` and `JsonGenerator`.
+One thing to note is that there is no natural way to expose this via data-binding API. This means that to use this feature, you have to use [Streaming API](JacksonStreamingApi); that is, directly interact with `JsonParser` and `JsonGenerator`.
 
 I will be using this feature heavily myself, in a distributed system that needs to exchange megabyte-sized chunks between peer storage nodes; and will ensure that performance is as good as underlying mechanism (raw inclusion for `Smile`, base64 encoding for JSON) allows.
 
