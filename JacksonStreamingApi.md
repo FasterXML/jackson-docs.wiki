@@ -1,4 +1,4 @@
-== Processing model: Streaming API ==
+## Processing model: Streaming API
 
 aka '''Incremental Processing''', or '''Token Streams'''
 
@@ -6,12 +6,12 @@ Of 3 major processing modes that [[JacksonHome | Jackson]] supports, Streaming P
 
 This performance comes at a cost: this is not the most convenient way to process JSON content, because:
 
- * All content to read/write has to be processed in exact same order as input comes in (or output is to go out) -- for random access, you need to use [[JacksonDataBinding | Data Binding]] or [[JacksonTreeModel | Tree Model]] (which both actually use Streaming Api for actual JSON reading/writing).
- * No Java objects are created unless specifically requested; and even then only very basic types are supported (Strings, byte[] for base64-encoded binary content)
+* All content to read/write has to be processed in exact same order as input comes in (or output is to go out) -- for random access, you need to use [[JacksonDataBinding | Data Binding]] or [[JacksonTreeModel | Tree Model]] (which both actually use Streaming Api for actual JSON reading/writing).
+* No Java objects are created unless specifically requested; and even then only very basic types are supported (Strings, byte[] for base64-encoded binary content)
 
 As a result, Streaming API is most commonly used by middleware and by frameworks (where performance benefits are available to wider range of using applications, and competition between implementation drives performance as one of measured features), and less often by applications.
 
-=== Creating Parsers ===
+### Creating Parsers
 
 Parsers are objects used to tokenize JSON content into tokens and associated data. It is the lowest level of read access to JSON content.
 
@@ -31,17 +31,17 @@ But you can also create parsers from alternate sources:
 
 Reading JSON tokens from these sources is significantly more efficient than re-parsing JSON content from textual representation.
 
-=== Creating Generators ===
+### Creating Generators
 
 Generators are objects used to construct JSON content based on sequence of calls to output JSON tokens. It is the lowest level of write access to JSON content.
 
 Most common way to create generators is to pass an external destination (File, {{{OutputStream}}} or Writer) into which write resulting JSON content.
 For this purpose {{{org.codehaus.jackson}}}.JsonFactory has extensive set of methods to construct parsers, such as:
 
-{{{
+```java
   JsonFactory jsonFactory = new JsonFactory(); // or, for data binding, org.codehaus.jackson.mapper.MappingJsonFactory 
   JsonGenerator jg = jsonFactory.createJsonGenerator(file, JsonEncoding.UTF8); // or Stream, Reader
-}}}
+```
 
 An alternative method is available by using {{{org.codehaus.jackson.util}}}.TokenBuffer (added in [[JacksonRelease15 | Jackson 1.5]]): since it extends JsonGenerator, you can efficiently buffer any JSON output in case it needs to be re-processed:
 
@@ -58,15 +58,15 @@ An alternative method is available by using {{{org.codehaus.jackson.util}}}.Toke
 
 (in fact, use of TokenBuffer for re-processing can be considered a [[JacksonBestPracticesPerformance | performance Best Practice]])
 
-=== Configuring ===
+### Configuring
 
- * [[JacksonFeaturesParser | JsonParser.Feature]]s can be enabled/disabled to alter operation of {{{JsonParser}}}
- * [[JacksonFeaturesGenerator | JsonGenerator.Feature]]s can be enabled/disabled to alter operation of {{{JsonGenerator}}}
+* [[JacksonFeaturesParser | JsonParser.Feature]]s can be enabled/disabled to alter operation of {{{JsonParser}}}
+* [[JacksonFeaturesGenerator | JsonGenerator.Feature]]s can be enabled/disabled to alter operation of {{{JsonGenerator}}}
 
-=== Additional Reading ===
+### Additional Reading
 
- * [[http://www.cowtowncoder.com/blog/archives/2009/01/entry_132.html | "Reading and Writing Event Streams"]] ([[http://www.cowtowncoder.com | Cowtowncoder.com]])
- * [[http://github.com/eishay/jvm-serializers/wiki | Performance comparison]] between various formats (Protobuf, Thrift, XML, JSON) that includes stream-based Jackson codec.
+* ["Reading and Writing Event Streams"](http://www.cowtowncoder.com/blog/archives/2009/01/entry_132.html) ([Cowtowncoder.com](http://www.cowtowncoder.com | Cowtowncoder.com))
+* [Performance comparison](http://github.com/eishay/jvm-serializers/wiki) between various formats (Protobuf, Thrift, XML, JSON) that includes stream-based Jackson codec.
 
 ----
 CategoryJackson
