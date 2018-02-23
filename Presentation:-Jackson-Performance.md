@@ -119,9 +119,9 @@ The approaches discussed so far have different levels of maturity, and this may 
 
 * Streaming API - based converters ("hand-written"): The Streaming API has been available since the first Jackson release
 * Smile format: First introduced in Jackson 1.6, very stable, both format and parser/generator implementations
- * Significant amount of real, heavy production use by projects like [Elastic Search](http://www.elasticsearch.org/)
-* Afterburner: Has been available since Jackson 1.8 -- not experimental, but has not been used as heavily as Smile.
-* POJO-as-array: Experimental, included in Jackson 2.1; work in progress
+    * Significant amount of real, heavy production use by projects like [Elastic Search](http://www.elasticsearch.org/)
+* Afterburner: Has been available since Jackson 1.8 so stable at this point.
+* POJO-as-array: included in Jackson 2.1
 
 ## Or Do (almost) All of Above!
 
