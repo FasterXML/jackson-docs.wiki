@@ -53,7 +53,7 @@ One possible trade-off is that of only rewriting parts of the process; specifica
 
 ### Non-compatible, easy: Smile binary "JSON"
 
-Another kind of trade-off is to consider the [Smile](http://wiki.fasterxml.com/SmileFormat) binary format, which was developed as part of Jackson 1.6.
+Another kind of trade-off is to consider the [Smile](https://github.com/FasterXML/smile-format-specification) binary format, which was developed as part of Jackson 1.6.
 
 Smile is a binary format that is 100% compatible with logical JSON Data model; similar to how "binary XML" (like Fast Infoset) is related to standard textual XML. This means that conversion between JSON and Smile can be done efficiently and without loss of information. It also means that the API for working with Smile-encoded data is nearly identical to the regular Jackson API: the only difference being that the underlying factory is of type `SmileFactory`, instead of `JsonFactory`. `SmileFactory` is provided by the [Jackson Smile Module](https://github.com/FasterXML/jackson-dataformat-smile)
 
