@@ -15,7 +15,7 @@ You can think of it as kind of aspect-oriented way of adding more annotations du
 
 ### How does it work?
 
-You just configure {{{ObjectMapper}}} with associations between mix-in and target classes, to be used for serialization and deserialization.
+You just configure `ObjectMapper` with associations between mix-in and target classes, to be used for serialization and deserialization.
 
 You do this by, for example:
 
@@ -100,4 +100,4 @@ Here are some notes on what kinds of annotations can be used, and for what purpo
 
 Here is some related documentation:
 
-# [Jackson 1.2: use Mix-In Annotations to reuse, decouple](http://www.cowtowncoder.com/blog/archives/2009/08/entry_305.html)
+* [Jackson 1.2: use Mix-In Annotations to reuse, decouple](http://www.cowtowncoder.com/blog/archives/2009/08/entry_305.html)
