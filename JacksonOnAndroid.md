@@ -23,4 +23,20 @@ Here are sample settings by [@johnjohndoe](http://github.com/johnjohndoe):
 -keepattributes SourceFile,LineNumberTable,*Annotation*,EnclosingMethod,Signature,Exceptions,InnerClasses
 ```
 
+and another from @CCorrado:
+
+```
+# Proguard configuration for Jackson 2.x
+-keep class com.fasterxml.jackson.databind.ObjectMapper {
+    public <methods>;
+    protected <methods>;
+}
+-keep class com.fasterxml.jackson.databind.ObjectWriter {
+    public ** writeValueAsString(**);
+}
+-keepnames class com.fasterxml.jackson.** { *; }
+-dontwarn com.fasterxml.jackson.databind.**
+```
+
+
 To avoid wrong name based infered linkage between getter/setter method and field, it is recommended to disable `MapperFeature.INFER_PROPERTY_MUTATORS`.
