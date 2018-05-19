@@ -38,6 +38,15 @@ and another from @CCorrado:
 -dontwarn com.fasterxml.jackson.databind.**
 ```
 
+Another configuration to ensure annotations are preserved:
+```
+# Proguard configuration for Jackson 2.x
+-dontwarn com.fasterxml.jackson.databind.**
+-keepclassmembers class * {
+     @com.fasterxml.jackson.annotation.* *;
+}
+```
+
 ## Misc other
 
 To avoid wrong name based infered linkage between getter/setter method and field, it is recommended to disable `MapperFeature.INFER_PROPERTY_MUTATORS`.
