@@ -56,9 +56,9 @@ One possible trade-off is that of only rewriting parts of the process; specifica
 
 ### Non-compatible, easy: Smile binary "JSON"
 
-Another kind of trade-off is to consider the [Smile](https://github.com/FasterXML/smile-format-specification) binary format, which was developed as part of Jackson 1.6.
+Another kind of trade-off is to consider the [Smile](https://github.com/FasterXML/smile-format-specification) binary format.
 
-Smile is a binary format that is 100% compatible with logical JSON Data model; similar to how "binary XML" (like Fast Infoset) is related to standard textual XML. This means that conversion between JSON and Smile can be done efficiently and without loss of information. It also means that the API for working with Smile-encoded data is nearly identical to the regular Jackson API: the only difference being that the underlying factory is of type `SmileFactory`, instead of `JsonFactory`. `SmileFactory` is provided by the [Jackson Smile Module](https://github.com/FasterXML/jackson-dataformat-smile)
+Smile is a binary format that is 100% compatible with logical JSON Data model; similar to how "binary XML" (like Fast Infoset) is related to standard textual XML. This means that conversion between JSON and Smile can be done efficiently and without loss of information. It also means that the API for working with Smile-encoded data is nearly identical to the regular Jackson API: the only difference being that the underlying factory is of type `SmileFactory`, instead of `JsonFactory`. `SmileFactory` is provided by the [Jackson Smile Module](https://github.com/FasterXML/jackson-dataformats-binary) (`jackson-dataformat-smile`)
 
 Converting a service (or client) to use Smile is very easy: just create an `ObjectMapper` that uses `SmileFactory`. But the potential challenge is that such a change is visible to clients; this may or may not be a problem (depending on whether the content format can be auto-negotiated, as is done using JAX-RS).
 But it is a visible change either way.
@@ -70,6 +70,10 @@ Performance improvements from using Smile are similar to using the Streaming API
 Note that performance improvements are more significant with redundant data like streams of similar Objects ("big data", such as Map/Reduce data streams); this is because `Smile` can use back-references to all but eliminate repeating property names and short String values (like Enumerated values).
 
 Finally, note that as with JSON, you can also choose between the Streaming API and databinding when using Smile as the underlying format. Doing so combines multiple performance-improving tactics.
+
+#### Or CBOR!
+
+Alternatively, you may consider Smile-like alternative binary JSON format, [CBOR](https://tools.ietf.org/html/rfc7049). Backend implement, `jackson-dataformat-cbor`, is also included in [Binary dataformats](https://github.com/FasterXML/jackson-dataformats-binary) repo.
 
 ### Non-compatible, easy: POJOs as JSON Arrays (Jackson 2.1)
 
