@@ -2,7 +2,7 @@
 
 Although [Jackson JSON Processor](https://github.com/FasterXML/jackson/) is fast out-of-the-box, with default settings and common usage patterns, there are ways to make it process things even faster.
 
-This presentation looks at couple of things you can use that can make a big difference in performance, for cases where every last drop of CPU power matters.
+This presentation looks at couple of things you can use that can make a big difference in performance, especially for cases where every last drop of CPU power matters. But it can also help reduce things like garbage generation, to improve efficiency even if performance is not directly a significant existence challenge.
 
 ## Basics: Things You Should Do Anyway
 
