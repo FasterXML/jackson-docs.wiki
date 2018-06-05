@@ -26,6 +26,8 @@ Note that guidelines are shown in loosely decreasing order of importance.
    * May also want to use `ObjectMapper.convertValue()`, to convert between Object types
 1. Use `ObjectReader` method `readValues()` for reading sequences of the same POJO type
    * Functionally equivalent to calling `readValue()` multiple times, but both more convenient AND (slightly) more efficient
+1. Use `ObjectWriter` method `writeValues()` for writing sequences of the same POJO type
+   * Functionally equivalent to calling `writeValue()` multiple times on same `JsonGenerator` but both more convenient and (slightly) more efficient
 1. Prefer 'ObjectReader'/'ObjectWriter' over 'ObjectMapper'
    * `ObjectReader` and `ObjectWriter` are safer to use -- they are fully immutable and freely shareable between threads -- but they can also be bit more efficient, since they can avoid some of the lookups that `ObjectMapper` has to do
 
