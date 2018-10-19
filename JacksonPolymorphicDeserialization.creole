@@ -1,6 +1,8 @@
 Feature: '''Polymorphic Type Handling''', PTH, (formerly known as "Polymorphic Deserialization")
 
-Polymorphic type handling here means ability to enable addition of enough type information so that deserializer can instantiate correct subtype of a value, even if declaration of the field/setter/creator method only has single type (supertype) defined. So, for example, type {{{Zoo}}} below can be serialized AND deserialized properly:
+_Polymorphic type handling_ refers to the addition of enough type information so that the deserializer can instantiate the appropriate subtype of a value. This is particularly useful when the value is a supertype even if declaration of the field/setter/creator method only has single type (supertype) defined. 
+
+Take the example below: 
 
 {{{
   public class Zoo {
@@ -24,19 +26,20 @@ Polymorphic type handling here means ability to enable addition of enough type i
   }
 }}}
 
-so that even though deserializer only knows statically that {{{Zoo}}} contains an Animal, serializer can be instructed to embed additional information, to let deserializer know whether we have a {{{Cat}}} or {{{Dog}}} instance.
+We want {{{Zoo}}} to be serialized AND deserialized properly, i.e. to create an instance of Dog even though we are serializing an Animal. To do so, the serializer can be instructed to embed additional information, to let deserializer know whether we have a {{{Cat}}} or {{{Dog}}} instance. 
+
 
 How? Glad you asked....
 
 == 1. Usage ==
 
-First: there are actually two complementary ways to resolve this problem. Which one to choose depends on multiple factors; but let's first consider methods.
+There are actually two complementary ways to resolve this problem. 
 
 === 1.1. Global default typing ===
 
-First, you can globally declare that certain types always require additional type information.
-Before going into details of how to do this, please note that there are security considerations regarding
-use of this mechanism -- these are explained later on in this section.
+You can globally declare that certain types always require additional type information.
+Before going into details of how to do this, please note that there are security considerations regarding the
+use of this mechanism (explained later in this section).
 
 To enable use of (requirement for) type information for all objects, you will need to enable it
 by:
@@ -81,7 +84,7 @@ Conversely, default typing may be used for processing content in cases where bot
 
 === 1.2. Per-class annotations ===
 
-More granular (and powerful) way to define what type information to add, and where, is to use {{{@JsonTypeInfo}}} annotation (and possibly couple of related ones).
+A more granular (and powerful) way to define what type information to add, and where, is to use the {{{@JsonTypeInfo}}} annotation (and possibly couple of related ones).
 For example, we could have annotated {{{Animal}}} as follows:
 
 {{{
