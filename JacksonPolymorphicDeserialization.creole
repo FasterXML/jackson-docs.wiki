@@ -102,7 +102,7 @@ What does that mean?
 
 We could have chosen differently as follows:
 
- * Type id: possible choices are {{{CLASS}}} (fully-qualified Java class name), {{{MINIMAL_CLASS}}} (relative Java class name, if base class and sub-class are in same package, leave out package name), {{{NAME}}} (use logical name, separately defined, to determine actual class) and {{{CUSTOM}}} (type id handled using custom resolved)
+ * Type id: possible choices are {{{CLASS}}} (fully-qualified Java class name), {{{MINIMAL_CLASS}}} (relative Java class name, if base class and sub-class are in same package, leave out package name), {{{NAME}}} (use logical name, separately defined, to determine actual class) and {{{CUSTOM}}} (type id handled using custom resolver)
  * Inclusion: possible choices are {{{PROPERTY}}} (include as regular property along with member properties), {{{WRAPPER_OBJECT}}} (use additional JSON wrapper object; type id used as field name, actual serializer Object as value), {{{WRAPPER_ARRAY}}} (first element is type id; second element serialized Object)
  * Property name: for inclusion method of {{{PROPERTY}}}, can use any name; defaults depend on type id.
  * To plug in custom type id resolver use {{{@JsonTypeIdResolver}}}
