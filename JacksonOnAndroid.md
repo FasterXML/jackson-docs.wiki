@@ -47,6 +47,9 @@ Another configuration to ensure annotations are preserved:
 }
 ```
 
+French article by Nicolas Mouchel with quite a selection of ProGuard settings:
+- [Spécifier les POJO pour ne plus les écrire](https://blog.octo.com/autovalue-jackson-specifier-pojo/), 15.07.2015
+
 ## Misc other
 
 To avoid wrong name based infered linkage between getter/setter method and field, it is recommended to disable `MapperFeature.INFER_PROPERTY_MUTATORS`.
