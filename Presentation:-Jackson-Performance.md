@@ -110,7 +110,7 @@ Since this features is brand new, it has not been extensively performance-tested
 
 ### Compatible, easy: Afterburner
 
-After going through couple of compromises (easy OR compatible), there is one approach that is both easy AND compatible (yay!): [Jackson Afterburner Module](https://github.com/FasterXML/jackson-module-afterburner).
+After going through couple of compromises (easy OR compatible), there is one approach that is both easy AND compatible (yay!): [Jackson Afterburner Module](https://github.com/FasterXML/jackson-modules-base/tree/master/afterburner).
 
 The `Afterburner` module optimizes the underlying serializers and deserializers.
 
