@@ -1,4 +1,4 @@
-**NOTE** -- OUT-OF-DATE as of `2.10.0` -- will need to add information about new `activateDefaultTyping()` method that deprecates `enableDefaultTyping()`. See [https://github.com/FasterXML/jackson-databind/issues/2195] for details!
+**NOTE** -- OUT-OF-DATE as of `2.10.0` -- will need to add information about new `activateDefaultTyping()` method that deprecates `enableDefaultTyping()`. See (this issue)[https://github.com/FasterXML/jackson-databind/issues/2195] for details!
 
 -----
 
