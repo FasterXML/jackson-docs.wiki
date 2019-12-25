@@ -50,8 +50,9 @@ by:
 
 {{{
   // one of:
-  objectMapper.enableDefaultTyping(); // default to using DefaultTyping.OBJECT_AND_NON_CONCRETE
-  objectMapper.enableDefaultTyping(ObjectMapper.DefaultTyping.NON_FINAL);
+  PolymorphicTypeValidator ptv = BasicPolymorphicTypeValidator.builder().build();
+  objectMapper.activateDefaultTyping(ptv); // default to using DefaultTyping.OBJECT_AND_NON_CONCRETE
+  objectMapper.activateDefaultTyping(ptv, ObjectMapper.DefaultTyping.NON_FINAL);
 }}}
 
 what this means is that for all types specified (for no-args, "Object.class" and all non-final classes), certain amount of default type information (Java class name, more specifically), is included, using default inclusion mechanism (additional wrapper array in JSON).
