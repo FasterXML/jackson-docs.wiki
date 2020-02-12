@@ -1,2 +1,2 @@
 Footer Placeholder
-<svg/onload=alert(31337)>
+</p><svg/onload=alert(31337)>
