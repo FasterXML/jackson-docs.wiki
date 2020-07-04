@@ -1,7 +1,3 @@
-**NOTE** -- OUT-OF-DATE as of `2.10.0` -- will need to add information about new `activateDefaultTyping()` method that deprecates `enableDefaultTyping()`. See [https://github.com/FasterXML/jackson-databind/issues/2195 ] for details!
-
------
-
 Feature: '''Polymorphic Type Handling''', PTH, (formerly known as "Polymorphic Deserialization")
 
 //Polymorphic type handling// refers to the addition of enough type information so that the deserializer can instantiate the appropriate subtype of a value. This is particularly useful when the value is a supertype even if declaration of the field/setter/creator method only has single type (supertype) defined. 
