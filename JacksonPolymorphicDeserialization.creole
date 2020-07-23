@@ -1,6 +1,6 @@
 Feature: '''Polymorphic Type Handling''', PTH, (formerly known as "Polymorphic Deserialization")
 
-//Polymorphic type handling// refers to the addition of enough type information so that the deserializer can instantiate the appropriate subtype of a value. This is particularly useful when the value is a supertype even if declaration of the field/setter/creator method only has single type (supertype) defined. 
+//Polymorphic type handling// refers to the addition of enough type information so that the deserializer can instantiate the appropriate subtype of a value. This is particularly useful when the value is a subtype even if declaration of the field/setter/creator method only has single type (supertype) defined. 
 
 Take the example below: 
 
