@@ -1,16 +1,16 @@
-== Jackson Glossary: JacksonAnnotationIntrospector ==
+## Jackson Glossary: JacksonAnnotationIntrospector
 
- * Package: {{{com.fasterxml.jackson.databind.introspect}}}
- * Jar: {{{jackson-databind}}}
+ * Package: ```com.fasterxml.jackson.databind.introspect```
+ * Jar: ```jackson-databind``
 
-=== Role ===
+### Role
 
-{{{JacksonAnnotationIntrospector}}} is an AnnotationIntrospector that supports Jackson "native" annotations found from {{{com.fasterxml.jackson.annotation}}} and {{{com.fasterxml.jackson.databind.annotation}}} packages.
+```JacksonAnnotationIntrospector``` is an AnnotationIntrospector that supports Jackson "native" annotations found from ```com.fasterxml.jackson.annotation` and ```com.fasterxml.jackson.databind.annotation``` packages.
 
-=== Usage ===
+### Usage
 
-General usage is explained on ```AnnotationIntrospector``` page.
+General usage is explained on [AnnotationIntrospector] page.
 
 -----
 
-Back to [JacksonTermGlossary]
+Back to [Jackson Term Glossary](JacksonTermGlossary)
