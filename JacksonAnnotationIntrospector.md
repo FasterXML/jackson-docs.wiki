@@ -1,7 +1,7 @@
 ## Jackson Glossary: JacksonAnnotationIntrospector
 
  * Package: ```com.fasterxml.jackson.databind.introspect```
- * Jar: ```jackson-databind``
+ * Jar: ```jackson-databind```
 
 ### Role
 
