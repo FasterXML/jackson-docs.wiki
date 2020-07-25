@@ -1,19 +1,16 @@
 == Jackson Glossary: JacksonAnnotationIntrospector ==
 
- * Package: {{{org.codehaus.jackson.map.introspect}}}
- * Jar: {{{jackson-mapper}}}
+ * Package: {{{com.fasterxml.jackson.databind.introspect}}}
+ * Jar: {{{jackson-databind}}}
 
 === Role ===
 
-{{{JacksonAnnotationIntrospector}}} is an AnnotationIntrospector that supports Jackson "native" annotations found from {{{org.codehaus.jackson.annotate}}} and {{{org.codehaus.jackson.map.annotate}}} packages.
+{{{JacksonAnnotationIntrospector}}} is an AnnotationIntrospector that supports Jackson "native" annotations found from {{{com.fasterxml.jackson.annotation}}} and {{{com.fasterxml.jackson.databind.annotation}}} packages.
 
 === Usage ===
 
-General usage is explained on AnnotationIntrospector page.
+General usage is explained on ```AnnotationIntrospector``` page.
 
 -----
 
-Back to [[JacksonTermGlossary | Jackson Term Glossary]]
-
-----
-CategoryJackson
+Back to [JacksonTermGlossary]
